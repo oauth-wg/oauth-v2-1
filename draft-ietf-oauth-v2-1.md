@@ -746,7 +746,9 @@ undefined (e.g., client registration, authorization server capabilities,
 endpoint discovery).  Some of these behaviors are defined in optional
 extensions that implementations can choose to use, such as:
 
-* {{RFC8414}}: Authorization Server Metadata, defining an endpoint clients can use to look up the information needed to interact with a particular OAuth server
+* {{RFC8414}}: Authorization Server Metadata, defining an endpoint clients can use to look up the information needed to interact with a particular authorization server
+* {{RFC9278}}: Protected Resource Metadata, defining an endpoint clients can use to look up information needed to interact with a particular resource server
+* {{I-D.ietf-oauth-client-id-metadata-document}}: Client ID Metadata Document, defining an endpoint clients can use to identify themselves to an authorization server without prior registration
 * {{RFC7591}}: Dynamic Client Registration, providing a mechanism for programmatically registering clients with an authorization server
 * {{RFC7592}}: Dynamic Client Management, providing a mechanism for updating dynamically registered client information
 * {{RFC7662}}: Token Introspection, defining a mechanism for resource servers to obtain information about access tokens
@@ -4305,6 +4307,9 @@ The following is a list of extensions that are well established at the time of p
 * {{RFC7009}}: Token Revocation
   * The Token Revocation extension defines a mechanism for clients to indicate to the authorization server that an access token is no longer needed.
 
+* {{RFC7523}}: JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants
+  * This specification defines the use of a JSON Web Token (JWT) Bearer Token as a means for requesting an OAuth 2.0 access token as well as for client authentication.
+
 * {{RFC7591}}: Dynamic Client Registration
   * Dynamic Client Registration provides a mechanism for programmatically registering clients with an authorization server.
 
@@ -4317,6 +4322,9 @@ The following is a list of extensions that are well established at the time of p
 * {{RFC8628}}: OAuth 2.0 Device Authorization Grant
   * The Device Authorization Grant (formerly known as the Device Flow) is an extension that enables devices with no browser or limited input capability to obtain an access token. This is commonly used by smart TV apps or devices such as hardware video encoders that can stream video to a streaming video service.
 
+* {{RFC8693}}: OAuth 2.0 Token Exchange
+  * This specification defines a token endpoint extension to obtain tokens from an authorization server given tokens of a different type.
+
 * {{RFC8705}}: Mutual TLS
   * Mutual TLS describes a mechanism of binding tokens to the clients to which they were issued, as well as a client authentication mechanism, via TLS certificate authentication.
 
@@ -4326,11 +4334,11 @@ The following is a list of extensions that are well established at the time of p
 * {{RFC9068}}: JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens
   * This specification defines a profile for issuing OAuth access tokens in JSON Web Token (JWT) format.
 
+* {{RFC9101}}}: JWT-Secured Authorization Request (JAR)
+  * This document introduces the ability to send authorization request parameters in a JSON Web Token (JWT), which allows the request to be signed with JSON Web Signature (JWS) and encrypted with JSON Web Encryption (JWE).
+
 * {{RFC9126}}: Pushed Authorization Requests
   * The Pushed Authorization Requests extension describes a technique of initiating an OAuth flow from the back channel, providing better security and more flexibility for building complex authorization requests.
-
-* {{RFC9207}}: Authorization Server Issuer Identification
-  * The `iss` parameter in the authorization response indicates the identity of the authorization server to prevent mix-up attacks in the client.
 
 * {{RFC9396}}: Rich Authorization Requests
   * Rich Authorization Requests specifies a new parameter `authorization_details` that is used to carry fine-grained authorization data in the OAuth authorization request.
@@ -4341,6 +4349,11 @@ The following is a list of extensions that are well established at the time of p
 * {{RFC9470}}: Step-Up Authentication Challenge Protocol
   * Step-Up Auth describes a mechanism that resource servers can use to signal to a client that the authentication event associated with the access token of the current request does not meet its authentication requirements.
 
+* {{RFC9728}}: Protected Resource Metadata
+  * Protected Resource Metadata defines a metadata format that an OAuth 2.0 client or authorization server can use to obtain the information needed to interact with an OAuth 2.0 protected resource.
+
+* {{RFC10070}}: Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants
+  * This document updates RFCs 7521, 7522, 7523, and 9126 with respect to the treatment of audience values in OAuth 2.0 Client Assertion Authentication and Assertion-based Authorization Grants to address a security vulnerability identified in the previous requirements for those audience values in multiple OAuth 2.0 specifications.
 
 
 # Acknowledgements
@@ -4358,6 +4371,7 @@ Discussions around this specification have also occurred at the OAuth Security W
 -18
 
 * Restricted access token values to the `token68` syntax so they can always be used with HTTP authentication schemes
+* Updated list of extensions
 
 -17
 
