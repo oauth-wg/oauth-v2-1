@@ -6,9 +6,9 @@ OAuth Working Group                                             D. Hardt
 Internet-Draft                                                     Hellō
 Obsoletes: 6749, 6750 (if approved)                      A. Parecki, Ed.
 Intended status: Standards Track                                    Okta
-Expires: 4 May 2027                                       T. Lodderstedt
+Expires: 5 June 2027                                      T. Lodderstedt
                                                                   SPRIND
-                                                         31 October 2026
+                                                         2 December 2026
 
 
                  The OAuth 2.1 Authorization Framework
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 May 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -597,6 +597,15 @@ Table of Contents
    token value.  The authorization server is not required to use a
    consistent access token encoding or format other than what is
    expected by the resource server.
+
+   The access token string MUST conform to the token68 syntax defined in
+   Section 11.2 of [HTTP], so that it can be carried in an HTTP
+   authentication scheme such as Bearer (Section 5.1.1) or DPoP
+   ([RFC9449]).  This syntax restricts the characters used in the token
+   but does not require any particular encoding; it accommodates
+   encodings such as base64, base64url, base32, and base16 (hex).  For
+   example, a JWT [RFC7519], such as one following [RFC9068], conforms
+   to this syntax.
 
    The access granted by the resource owner to the client is represented
    by the access token created by the authorization server.  Access
@@ -1472,7 +1481,8 @@ Table of Contents
    the following parameters and a 200 (OK) status code:
 
    "access_token":  REQUIRED.  The access token issued by the
-      authorization server.
+      authorization server, conforming to the syntax described in
+      Section 1.4.
 
    "token_type":  REQUIRED.  The type of the access token issued as
       described in Section 1.4.  The value is case insensitive.
@@ -4107,6 +4117,10 @@ Table of Contents
    *  The Implicit grant (response_type=token) is omitted from this
       specification as per Section 2.1.2 of [RFC9700]
 
+   *  Access token values are restricted to the token68 syntax, rather
+      than any visible ASCII character, so that they can always be used
+      with HTTP authentication schemes such as Bearer and DPoP
+
    *  The Resource Owner Password Credentials grant is omitted from this
       specification as per Section 2.4 of [RFC9700]
 
@@ -4209,6 +4223,10 @@ Table of Contents
               Security (TLS) and Datagram Transport Layer Security
               (DTLS)", BCP 195, RFC 9325, DOI 10.17487/RFC9325, November
               2022, <https://www.rfc-editor.org/info/rfc9325>.
+
+              Salz, R. and N. Aviram, "New Protocols Using TLS Must
+              Require TLS 1.3", BCP 195, RFC 9852, DOI 10.17487/RFC9852,
+              July 2026, <https://www.rfc-editor.org/info/rfc9852>.
 
    [HTTP]     Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,
               Ed., "HTTP Semantics", STD 97, RFC 9110,
@@ -4348,9 +4366,9 @@ Table of Contents
    [I-D.ietf-oauth-client-id-metadata-document]
               Parecki, A. and E. Smith, "OAuth Client ID Metadata
               Document", Work in Progress, Internet-Draft, draft-ietf-
-              oauth-client-id-metadata-document-02, 6 July 2026,
+              oauth-client-id-metadata-document-03, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-oauth-
-              client-id-metadata-document-02>.
+              client-id-metadata-document-03>.
 
    [I-D.ietf-oauth-rfc7523bis]
               Jones, M. B., Campbell, B., Mortimore, C., and F. Skokan,
@@ -4503,6 +4521,8 @@ Appendix A.  Augmented Backus-Naur Form (ABNF) Syntax
    VSCHAR     = %x20-7E
    NQCHAR     = %x21 / %x23-5B / %x5D-7E
    NQSCHAR    = %x20-21 / %x23-5B / %x5D-7E
+   token68    = 1*( ALPHA / DIGIT /
+                    "-" / "." / "_" / "~" / "+" / "/" ) *"="
 
 A.1.  "client_id" Syntax
 
@@ -4583,9 +4603,9 @@ A.11.  "code" Syntax
 
 A.12.  "access_token" Syntax
 
-   The access_token element is defined in Section 3.2.3:
+   The access_token element is defined in Section 3.2.3 and Section 1.4:
 
-    access-token = 1*VSCHAR
+    access-token = token68
 
 A.13.  "token_type" Syntax
 
@@ -4816,6 +4836,11 @@ Appendix E.  Acknowledgements
 Appendix F.  Document History
 
    This section is to be removed before publishing as an RFC.
+
+   -18
+
+   *  Restricted access token values to the token68 syntax so they can
+      always be used with HTTP authentication schemes
 
    -17
 

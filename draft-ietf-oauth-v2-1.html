@@ -17,23 +17,23 @@ application to obtain access on its own behalf.  This
 specification replaces and obsoletes the OAuth 2.0 Authorization
 Framework described in RFC 6749 and the Bearer Token Usage in RFC 6750. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
 <meta content="draft-ietf-oauth-v2-1-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.9.2
+    wcwidth 0.9.4
 -->
 <link href="draft-ietf-oauth-v2-1.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1034,7 +1034,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1049,11 +1049,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">The OAuth 2.1 Authorization Framework</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Hardt, et al.</td>
-<td class="center">Expires 4 May 2027</td>
+<td class="center">Expires 5 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1069,12 +1069,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc6749" class="eref">6749</a>, <a href="https://www.rfc-editor.org/rfc/rfc6750" class="eref">6750</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-31" class="published">31 October 2026</time>
+<time datetime="2026-12-02" class="published">2 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-04">4 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-05">5 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1134,7 +1134,7 @@ Framework described in RFC 6749 and the Bearer Token Usage in RFC 6750.<a href="
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 4 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 5 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2136,42 +2136,50 @@ a structure. The client MUST NOT expect to be able to parse the access
 token value. The authorization server is not required to use a
 consistent access token encoding or format other than what is
 expected by the resource server.<a href="#section-1.4-2" class="pilcrow">¶</a></p>
-<p id="section-1.4-3">The access granted by the resource owner to the client is represented by
+<p id="section-1.4-3">The access token string MUST conform to the <code>token68</code> syntax defined in
+<span><a href="https://rfc-editor.org/rfc/rfc9110#section-11.2" class="relref">Section 11.2</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>, so that it can be carried in an HTTP
+authentication scheme such as <code>Bearer</code> (<a href="#authorization-request-header-field" class="auto internal xref">Section 5.1.1</a>)
+or <code>DPoP</code> (<span>[<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>). This syntax restricts the characters used in
+the token but does not require any particular encoding; it accommodates
+encodings such as base64, base64url, base32, and base16 (hex). For
+example, a JWT <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>, such as one following <span>[<a href="#RFC9068" class="cite xref">RFC9068</a>]</span>, conforms
+to this syntax.<a href="#section-1.4-3" class="pilcrow">¶</a></p>
+<p id="section-1.4-4">The access granted by the resource owner to the client is represented by
 the access token created by the authorization server. Access tokens are
 short-lived to limit the impact of a leaked access token. The expiration
-of the access token is set by the authorization server.<a href="#section-1.4-3" class="pilcrow">¶</a></p>
-<p id="section-1.4-4">Depending on the authorization server implementation,
+of the access token is set by the authorization server.<a href="#section-1.4-4" class="pilcrow">¶</a></p>
+<p id="section-1.4-5">Depending on the authorization server implementation,
 the token string may be used by the resource server to retrieve the authorization information,
 or the token may self-contain the authorization information in a verifiable
 manner (e.g., a token string consisting of a signed data payload). One example
 of a token retrieval mechanism is Token Introspection <span>[<a href="#RFC7662" class="cite xref">RFC7662</a>]</span>, in which the
 RS calls an endpoint on the AS to validate the token presented by the client.
 One example of a structured token format is the JWT Profile for Access Tokens <span>[<a href="#RFC9068" class="cite xref">RFC9068</a>]</span>,
-a method of encoding and signing access token data as a JSON Web Token <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>.<a href="#section-1.4-4" class="pilcrow">¶</a></p>
-<p id="section-1.4-5">Additional authentication credentials, which are beyond
+a method of encoding and signing access token data as a JSON Web Token <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>.<a href="#section-1.4-5" class="pilcrow">¶</a></p>
+<p id="section-1.4-6">Additional authentication credentials, which are beyond
 the scope of this specification, may be required in order for the
 client to use an access token. Such tokens are typically referred to as sender-constrained
 access tokens; examples include DPoP <span>[<a href="#RFC9449" class="cite xref">RFC9449</a>]</span> and
-Mutual TLS Certificate-Bound Access Tokens <span>[<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>.<a href="#section-1.4-5" class="pilcrow">¶</a></p>
-<p id="section-1.4-6">The access token provides an abstraction layer, replacing different
+Mutual TLS Certificate-Bound Access Tokens <span>[<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>.<a href="#section-1.4-6" class="pilcrow">¶</a></p>
+<p id="section-1.4-7">The access token provides an abstraction layer, replacing different
 authorization constructs (e.g., username and password) with a single
 token understood by the resource server.  This abstraction enables
 issuing access tokens more restrictive than the authorization grant
 used to obtain them, as well as removing the resource server's need
-to understand a wide range of authentication methods.<a href="#section-1.4-6" class="pilcrow">¶</a></p>
-<p id="section-1.4-7">Access tokens can have different formats, structures, and methods of
+to understand a wide range of authentication methods.<a href="#section-1.4-7" class="pilcrow">¶</a></p>
+<p id="section-1.4-8">Access tokens can have different formats, structures, and methods of
 utilization (e.g., cryptographic properties) based on the resource
 server security requirements.  Access token attributes and the
 methods used to access protected resources may be extended beyond
-what is described in this specification.<a href="#section-1.4-7" class="pilcrow">¶</a></p>
-<p id="section-1.4-8">Access tokens (as well as any confidential access token
+what is described in this specification.<a href="#section-1.4-8" class="pilcrow">¶</a></p>
+<p id="section-1.4-9">Access tokens (as well as any confidential access token
 attributes) MUST be kept confidential in transit and storage, and
 only shared among the authorization server, the resource servers for which the
 access token is valid, and the client to which the access token is
-issued.<a href="#section-1.4-8" class="pilcrow">¶</a></p>
-<p id="section-1.4-9">The authorization server MUST ensure that access tokens cannot be
+issued.<a href="#section-1.4-9" class="pilcrow">¶</a></p>
+<p id="section-1.4-10">The authorization server MUST ensure that access tokens cannot be
 generated, modified, or guessed to produce valid access tokens by
-unauthorized parties.<a href="#section-1.4-9" class="pilcrow">¶</a></p>
+unauthorized parties.<a href="#section-1.4-10" class="pilcrow">¶</a></p>
 <div id="access-token-scope">
 <section id="section-1.4.1">
           <h4 id="name-access-token-scope">
@@ -3054,7 +3062,8 @@ with the following parameters and a 200 (OK) status code:<a href="#section-3.2.3
 <span class="break"></span><dl class="dlParallel" id="section-3.2.3-4">
             <dt id="section-3.2.3-4.1">"access_token":</dt>
             <dd style="margin-left: 1.5em" id="section-3.2.3-4.2">
-              <p id="section-3.2.3-4.2.1">REQUIRED.  The access token issued by the authorization server.<a href="#section-3.2.3-4.2.1" class="pilcrow">¶</a></p>
+              <p id="section-3.2.3-4.2.1">REQUIRED.  The access token issued by the authorization server,
+conforming to the syntax described in <a href="#access-tokens" class="auto internal xref">Section 1.4</a>.<a href="#section-3.2.3-4.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-3.2.3-4.3">"token_type":</dt>
@@ -6110,30 +6119,35 @@ as per <span><a href="https://rfc-editor.org/rfc/rfc9700#section-4.1.3" class="r
 as per <span><a href="https://rfc-editor.org/rfc/rfc9700#section-2.1.2" class="relref">Section 2.1.2</a> of [<a href="#RFC9700" class="cite xref">RFC9700</a>]</span><a href="#section-10-4.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-4.4">
-          <p id="section-10-4.4.1">The Resource Owner Password Credentials grant is omitted from this specification
-as per <span><a href="https://rfc-editor.org/rfc/rfc9700#section-2.4" class="relref">Section 2.4</a> of [<a href="#RFC9700" class="cite xref">RFC9700</a>]</span><a href="#section-10-4.4.1" class="pilcrow">¶</a></p>
+          <p id="section-10-4.4.1">Access token values are restricted to the <code>token68</code> syntax, rather than
+any visible ASCII character, so that they can always be used with
+HTTP authentication schemes such as <code>Bearer</code> and <code>DPoP</code><a href="#section-10-4.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-4.5">
-          <p id="section-10-4.5.1">Bearer token usage omits the use of bearer tokens in the query string of URIs
-as per <span><a href="https://rfc-editor.org/rfc/rfc9700#section-4.3.2" class="relref">Section 4.3.2</a> of [<a href="#RFC9700" class="cite xref">RFC9700</a>]</span><a href="#section-10-4.5.1" class="pilcrow">¶</a></p>
+          <p id="section-10-4.5.1">The Resource Owner Password Credentials grant is omitted from this specification
+as per <span><a href="https://rfc-editor.org/rfc/rfc9700#section-2.4" class="relref">Section 2.4</a> of [<a href="#RFC9700" class="cite xref">RFC9700</a>]</span><a href="#section-10-4.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-4.6">
-          <p id="section-10-4.6.1">Refresh tokens for public clients must either be sender-constrained or one-time-use
-as per <span><a href="https://rfc-editor.org/rfc/rfc9700#section-4.14.2" class="relref">Section 4.14.2</a> of [<a href="#RFC9700" class="cite xref">RFC9700</a>]</span><a href="#section-10-4.6.1" class="pilcrow">¶</a></p>
+          <p id="section-10-4.6.1">Bearer token usage omits the use of bearer tokens in the query string of URIs
+as per <span><a href="https://rfc-editor.org/rfc/rfc9700#section-4.3.2" class="relref">Section 4.3.2</a> of [<a href="#RFC9700" class="cite xref">RFC9700</a>]</span><a href="#section-10-4.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-4.7">
-          <p id="section-10-4.7.1">Refresh tokens issued to browser-based applications have additional lifetime constraints
-as per <span><a href="https://rfc-editor.org/rfc/rfc10017#section-6.3.2.3" class="relref">Section 6.3.2.3</a> of [<a href="#RFC10017" class="cite xref">RFC10017</a>]</span><a href="#section-10-4.7.1" class="pilcrow">¶</a></p>
+          <p id="section-10-4.7.1">Refresh tokens for public clients must either be sender-constrained or one-time-use
+as per <span><a href="https://rfc-editor.org/rfc/rfc9700#section-4.14.2" class="relref">Section 4.14.2</a> of [<a href="#RFC9700" class="cite xref">RFC9700</a>]</span><a href="#section-10-4.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-4.8">
-          <p id="section-10-4.8.1">The token endpoint request containing an authorization code no longer contains
-the <code>redirect_uri</code> parameter<a href="#section-10-4.8.1" class="pilcrow">¶</a></p>
+          <p id="section-10-4.8.1">Refresh tokens issued to browser-based applications have additional lifetime constraints
+as per <span><a href="https://rfc-editor.org/rfc/rfc10017#section-6.3.2.3" class="relref">Section 6.3.2.3</a> of [<a href="#RFC10017" class="cite xref">RFC10017</a>]</span><a href="#section-10-4.8.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-4.9">
-          <p id="section-10-4.9.1">Authorization servers must support client credentials in the request content<a href="#section-10-4.9.1" class="pilcrow">¶</a></p>
+          <p id="section-10-4.9.1">The token endpoint request containing an authorization code no longer contains
+the <code>redirect_uri</code> parameter<a href="#section-10-4.9.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-4.10">
-          <p id="section-10-4.10.1">The PKCE <code>plain</code> method is removed<a href="#section-10-4.10.1" class="pilcrow">¶</a></p>
+          <p id="section-10-4.10.1">Authorization servers must support client credentials in the request content<a href="#section-10-4.10.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-10-4.11">
+          <p id="section-10-4.11.1">The PKCE <code>plain</code> method is removed<a href="#section-10-4.11.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-10-5">An OAuth 2.0 client that does not use PKCE, relies on redirect URI pattern
@@ -6200,6 +6214,8 @@ work is based upon. No changes to those registries are required by this specific
             <span class="refAuthor">Moriarty, K.</span> and <span class="refAuthor">S. Farrell</span>, <span class="refTitle">"Deprecating TLS 1.0 and TLS 1.1"</span>, <span class="seriesInfo">BCP 195</span>, <span class="seriesInfo">RFC 8996</span>, <span class="seriesInfo">DOI 10.17487/RFC8996</span>, <time datetime="2021-03" class="refDate">March 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8996">https://www.rfc-editor.org/info/rfc8996</a>&gt;</span>. </div>
 <div class="refInstance" id="RFC9325">
             <span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Saint-Andre, P.</span>, and <span class="refAuthor">T. Fossati</span>, <span class="refTitle">"Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span class="seriesInfo">BCP 195</span>, <span class="seriesInfo">RFC 9325</span>, <span class="seriesInfo">DOI 10.17487/RFC9325</span>, <time datetime="2022-11" class="refDate">November 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9325">https://www.rfc-editor.org/info/rfc9325</a>&gt;</span>. </div>
+<div class="refInstance" id="RFC9852">
+            <span class="refAuthor">Salz, R.</span> and <span class="refAuthor">N. Aviram</span>, <span class="refTitle">"New Protocols Using TLS Must Require TLS 1.3"</span>, <span class="seriesInfo">BCP 195</span>, <span class="seriesInfo">RFC 9852</span>, <span class="seriesInfo">DOI 10.17487/RFC9852</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9852">https://www.rfc-editor.org/info/rfc9852</a>&gt;</span>. </div>
 </dd>
 <dd class="break"></dd>
 <dt id="HTTP">[HTTP]</dt>
@@ -6325,7 +6341,7 @@ work is based upon. No changes to those registries are required by this specific
 <dd class="break"></dd>
 <dt id="I-D.ietf-oauth-client-id-metadata-document">[I-D.ietf-oauth-client-id-metadata-document]</dt>
         <dd>
-<span class="refAuthor">Parecki, A.</span> and <span class="refAuthor">E. Smith</span>, <span class="refTitle">"OAuth Client ID Metadata Document"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-oauth-client-id-metadata-document-02</span>, <time datetime="2026-07-06" class="refDate">6 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-02">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-02</a>&gt;</span>. </dd>
+<span class="refAuthor">Parecki, A.</span> and <span class="refAuthor">E. Smith</span>, <span class="refTitle">"OAuth Client ID Metadata Document"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-oauth-client-id-metadata-document-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-03">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-oauth-rfc7523bis">[I-D.ietf-oauth-rfc7523bis]</dt>
         <dd>
@@ -6454,6 +6470,8 @@ definition from <span>[<a href="#RFC3986" class="cite xref">RFC3986</a>]</span>.
 VSCHAR     = %x20-7E
 NQCHAR     = %x21 / %x23-5B / %x5D-7E
 NQSCHAR    = %x20-21 / %x23-5B / %x5D-7E
+token68    = 1*( ALPHA / DIGIT /
+                 "-" / "." / "_" / "~" / "+" / "/" ) *"="
 </pre><a href="#appendix-A-4" class="pilcrow">¶</a>
 </div>
 <div id="clientid-syntax">
@@ -6612,10 +6630,10 @@ and <a href="#error-response" class="auto internal xref">Section 5.3</a>:<a href
         <h3 id="name-access_token-syntax">
 <a href="#appendix-A.12" class="section-number selfRef">A.12. </a><a href="#name-access_token-syntax" class="section-name selfRef">"access_token" Syntax</a>
         </h3>
-<p id="appendix-A.12-1">The <code>access_token</code> element is defined in <a href="#token-response" class="auto internal xref">Section 3.2.3</a>:<a href="#appendix-A.12-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.12-1">The <code>access_token</code> element is defined in <a href="#token-response" class="auto internal xref">Section 3.2.3</a> and <a href="#access-tokens" class="auto internal xref">Section 1.4</a>:<a href="#appendix-A.12-1" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="appendix-A.12-2">
 <pre>
- access-token = 1*VSCHAR
+ access-token = token68
 </pre><a href="#appendix-A.12-2" class="pilcrow">¶</a>
 </div>
 </section>
@@ -6905,438 +6923,444 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
 <a href="#appendix-F" class="section-number selfRef">Appendix F. </a><a href="#name-document-history" class="section-name selfRef">Document History</a>
       </h2>
 <p id="appendix-F-1">This section is to be removed before publishing as an RFC.<a href="#appendix-F-1" class="pilcrow">¶</a></p>
-<p id="appendix-F-2">-17<a href="#appendix-F-2" class="pilcrow">¶</a></p>
+<p id="appendix-F-2">-18<a href="#appendix-F-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-3.1">
-          <p id="appendix-F-3.1.1">Added <code>obsoletes: 6749, 6750</code> to the document metadata<a href="#appendix-F-3.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.2">
-          <p id="appendix-F-3.2.1">Added <code>access_token</code> to the parameters called out in Injection and Input Validation<a href="#appendix-F-3.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.3">
-          <p id="appendix-F-3.3.1">Changed "MAY" to "may" in the client impersonation subsections, since they describe inputs to a decision made only by the authorization server<a href="#appendix-F-3.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.4">
-          <p id="appendix-F-3.4.1">Updated the <code>application/x-www-form-urlencoded</code> appendix to reference the WHATWG URL Standard and its IANA registration, and used "URL" consistently for the authorization endpoint and authorization request<a href="#appendix-F-3.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.5">
-          <p id="appendix-F-3.5.1">Clarified that the client impersonation mitigation requires active resource owner interaction rather than explicit re-authentication<a href="#appendix-F-3.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.6">
-          <p id="appendix-F-3.6.1">Added examples of authorization server policies for issuing refresh tokens<a href="#appendix-F-3.6.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.7">
-          <p id="appendix-F-3.7.1">Editorial alignment with the HTTP WG style guide: named references for HTTP, HTTP caching, HTTP/1.1, TLS, and cookies; status code, field, and method formatting; quoted registry names; HTTP examples labeled as <code>http-message</code> and wrapped per RFC 8792<a href="#appendix-F-3.7.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.8">
-          <p id="appendix-F-3.8.1">Clarified that an authorization server supporting both OAuth 2.0 and OAuth 2.1 clients determines which rules apply to each client through its configuration for that client<a href="#appendix-F-3.8.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.9">
-          <p id="appendix-F-3.9.1">Removed duplicate "Access Token Privilege Restriction" section<a href="#appendix-F-3.9.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.10">
-          <p id="appendix-F-3.10.1">Clarified that redirect URI comparison is case-sensitive and aligned loopback redirect URI terminology<a href="#appendix-F-3.10.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.11">
-          <p id="appendix-F-3.11.1">Clarified that claimed <code>https</code> scheme redirects do not authenticate the client<a href="#appendix-F-3.11.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.12">
-          <p id="appendix-F-3.12.1">Restored loopback interception note from RFC 8252<a href="#appendix-F-3.12.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.13">
-          <p id="appendix-F-3.13.1">Updated attribution of the token threat list to NIST SP 800-63-1<a href="#appendix-F-3.13.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.14">
-          <p id="appendix-F-3.14.1">Clarified scope of grants and refresh token requests when the resource owner revokes scopes<a href="#appendix-F-3.14.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.15">
-          <p id="appendix-F-3.15.1">Added note about refresh token rotation and lost responses<a href="#appendix-F-3.15.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.16">
-          <p id="appendix-F-3.16.1">Updated abstract protocol flow diagram and description to show the authorization server as the intermediary for the authorization request<a href="#appendix-F-3.16.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.17">
-          <p id="appendix-F-3.17.1">Filled in the Browser-Based Applications section with the normative requirements from RFC 10017<a href="#appendix-F-3.17.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.18">
-          <p id="appendix-F-3.18.1">Updated references to OAuth 2.0 for Browser-Based Applications to the published RFC 10017<a href="#appendix-F-3.18.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.19">
-          <p id="appendix-F-3.19.1">Made auth-param values optional in the <code>WWW-Authenticate</code> Bearer challenge<a href="#appendix-F-3.19.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.20">
-          <p id="appendix-F-3.20.1">Clarified <code>WWW-Authenticate</code> behavior for client authentication methods that do not use an HTTP authentication scheme<a href="#appendix-F-3.20.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.21">
-          <p id="appendix-F-3.21.1">Clarified that the query component of the redirect URI and authorization endpoint must not include parameters defined for the request or response<a href="#appendix-F-3.21.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.22">
-          <p id="appendix-F-3.22.1">Clarified serialization of authorization request parameters when using <code>GET</code> or <code>POST</code><a href="#appendix-F-3.22.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.23">
-          <p id="appendix-F-3.23.1">Added note about interoperability with OAuth 2.0 clients<a href="#appendix-F-3.23.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.24">
-          <p id="appendix-F-3.24.1">Clarified that the privileges in an access token are not necessarily the only factor in a resource server's access control decision<a href="#appendix-F-3.24.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.25">
-          <p id="appendix-F-3.25.1">Added a reference to RFC 10017 for considerations on choosing a CORS policy<a href="#appendix-F-3.25.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.26">
-          <p id="appendix-F-3.26.1">Simplified mix-up defense via issuer identification to rely on the required <code>iss</code> response parameter<a href="#appendix-F-3.26.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.27">
-          <p id="appendix-F-3.27.1">Mentioned <code>state</code> alongside the authorization code in the Value Sizes section<a href="#appendix-F-3.27.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.28">
-          <p id="appendix-F-3.28.1">Replaced obsolete and superseded references<a href="#appendix-F-3.28.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-3.29">
-          <p id="appendix-F-3.29.1">Editorial cleanups<a href="#appendix-F-3.29.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-3.1.1">Restricted access token values to the <code>token68</code> syntax so they can always be used with HTTP authentication schemes<a href="#appendix-F-3.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-4">-16<a href="#appendix-F-4" class="pilcrow">¶</a></p>
+<p id="appendix-F-4">-17<a href="#appendix-F-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-5.1">
-          <p id="appendix-F-5.1.1">Remove PKCE <code>plain</code> method<a href="#appendix-F-5.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-5.1.1">Added <code>obsoletes: 6749, 6750</code> to the document metadata<a href="#appendix-F-5.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-5.2">
-          <p id="appendix-F-5.2.1">Mention PAR in the authorization endpoint definition section<a href="#appendix-F-5.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-5.2.1">Added <code>access_token</code> to the parameters called out in Injection and Input Validation<a href="#appendix-F-5.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-5.3">
-          <p id="appendix-F-5.3.1">Added security consideration section about OAuth consent phishing<a href="#appendix-F-5.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-5.3.1">Changed "MAY" to "may" in the client impersonation subsections, since they describe inputs to a decision made only by the authorization server<a href="#appendix-F-5.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-5.4">
-          <p id="appendix-F-5.4.1">Make <code>iss</code> response parameter required to be sent by the AS (let clients choose the mix-up mitigation still)<a href="#appendix-F-5.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-5.4.1">Updated the <code>application/x-www-form-urlencoded</code> appendix to reference the WHATWG URL Standard and its IANA registration, and used "URL" consistently for the authorization endpoint and authorization request<a href="#appendix-F-5.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-5.5">
-          <p id="appendix-F-5.5.1">Consolidated text about lengths of values into a new "Value Sizes" section<a href="#appendix-F-5.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-5.5.1">Clarified that the client impersonation mitigation requires active resource owner interaction rather than explicit re-authentication<a href="#appendix-F-5.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-5.6">
-          <p id="appendix-F-5.6.1">Clarified authorization endpoint error response behavior<a href="#appendix-F-5.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-5.6.1">Added examples of authorization server policies for issuing refresh tokens<a href="#appendix-F-5.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.7">
+          <p id="appendix-F-5.7.1">Editorial alignment with the HTTP WG style guide: named references for HTTP, HTTP caching, HTTP/1.1, TLS, and cookies; status code, field, and method formatting; quoted registry names; HTTP examples labeled as <code>http-message</code> and wrapped per RFC 8792<a href="#appendix-F-5.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.8">
+          <p id="appendix-F-5.8.1">Clarified that an authorization server supporting both OAuth 2.0 and OAuth 2.1 clients determines which rules apply to each client through its configuration for that client<a href="#appendix-F-5.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.9">
+          <p id="appendix-F-5.9.1">Removed duplicate "Access Token Privilege Restriction" section<a href="#appendix-F-5.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.10">
+          <p id="appendix-F-5.10.1">Clarified that redirect URI comparison is case-sensitive and aligned loopback redirect URI terminology<a href="#appendix-F-5.10.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.11">
+          <p id="appendix-F-5.11.1">Clarified that claimed <code>https</code> scheme redirects do not authenticate the client<a href="#appendix-F-5.11.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.12">
+          <p id="appendix-F-5.12.1">Restored loopback interception note from RFC 8252<a href="#appendix-F-5.12.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.13">
+          <p id="appendix-F-5.13.1">Updated attribution of the token threat list to NIST SP 800-63-1<a href="#appendix-F-5.13.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.14">
+          <p id="appendix-F-5.14.1">Clarified scope of grants and refresh token requests when the resource owner revokes scopes<a href="#appendix-F-5.14.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.15">
+          <p id="appendix-F-5.15.1">Added note about refresh token rotation and lost responses<a href="#appendix-F-5.15.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.16">
+          <p id="appendix-F-5.16.1">Updated abstract protocol flow diagram and description to show the authorization server as the intermediary for the authorization request<a href="#appendix-F-5.16.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.17">
+          <p id="appendix-F-5.17.1">Filled in the Browser-Based Applications section with the normative requirements from RFC 10017<a href="#appendix-F-5.17.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.18">
+          <p id="appendix-F-5.18.1">Updated references to OAuth 2.0 for Browser-Based Applications to the published RFC 10017<a href="#appendix-F-5.18.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.19">
+          <p id="appendix-F-5.19.1">Made auth-param values optional in the <code>WWW-Authenticate</code> Bearer challenge<a href="#appendix-F-5.19.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.20">
+          <p id="appendix-F-5.20.1">Clarified <code>WWW-Authenticate</code> behavior for client authentication methods that do not use an HTTP authentication scheme<a href="#appendix-F-5.20.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.21">
+          <p id="appendix-F-5.21.1">Clarified that the query component of the redirect URI and authorization endpoint must not include parameters defined for the request or response<a href="#appendix-F-5.21.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.22">
+          <p id="appendix-F-5.22.1">Clarified serialization of authorization request parameters when using <code>GET</code> or <code>POST</code><a href="#appendix-F-5.22.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.23">
+          <p id="appendix-F-5.23.1">Added note about interoperability with OAuth 2.0 clients<a href="#appendix-F-5.23.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.24">
+          <p id="appendix-F-5.24.1">Clarified that the privileges in an access token are not necessarily the only factor in a resource server's access control decision<a href="#appendix-F-5.24.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.25">
+          <p id="appendix-F-5.25.1">Added a reference to RFC 10017 for considerations on choosing a CORS policy<a href="#appendix-F-5.25.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.26">
+          <p id="appendix-F-5.26.1">Simplified mix-up defense via issuer identification to rely on the required <code>iss</code> response parameter<a href="#appendix-F-5.26.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.27">
+          <p id="appendix-F-5.27.1">Mentioned <code>state</code> alongside the authorization code in the Value Sizes section<a href="#appendix-F-5.27.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.28">
+          <p id="appendix-F-5.28.1">Replaced obsolete and superseded references<a href="#appendix-F-5.28.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-5.29">
+          <p id="appendix-F-5.29.1">Editorial cleanups<a href="#appendix-F-5.29.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-6">-15<a href="#appendix-F-6" class="pilcrow">¶</a></p>
+<p id="appendix-F-6">-16<a href="#appendix-F-6" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-7.1">
-          <p id="appendix-F-7.1.1">add additional context for JWT client authentication and specifically recommend RFC7523bis<a href="#appendix-F-7.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-7.1.1">Remove PKCE <code>plain</code> method<a href="#appendix-F-7.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-7.2">
-          <p id="appendix-F-7.2.1">editorial clarifications and updates<a href="#appendix-F-7.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-7.2.1">Mention PAR in the authorization endpoint definition section<a href="#appendix-F-7.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-7.3">
-          <p id="appendix-F-7.3.1">clarify error responses in authorization endpoint and token endpoint<a href="#appendix-F-7.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-7.3.1">Added security consideration section about OAuth consent phishing<a href="#appendix-F-7.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-7.4">
-          <p id="appendix-F-7.4.1">synced language from RFC9700 for AS open redirect considerations<a href="#appendix-F-7.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-7.4.1">Make <code>iss</code> response parameter required to be sent by the AS (let clients choose the mix-up mitigation still)<a href="#appendix-F-7.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-7.5">
-          <p id="appendix-F-7.5.1">applied RFC6750 erratas 3500 and 6613<a href="#appendix-F-7.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-7.5.1">Consolidated text about lengths of values into a new "Value Sizes" section<a href="#appendix-F-7.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-7.6">
-          <p id="appendix-F-7.6.1">resolved ambiguity around repeated parameters<a href="#appendix-F-7.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-7.6.1">Clarified authorization endpoint error response behavior<a href="#appendix-F-7.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-8">-14<a href="#appendix-F-8" class="pilcrow">¶</a></p>
+<p id="appendix-F-8">-15<a href="#appendix-F-8" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-9.1">
-          <p id="appendix-F-9.1.1">Editorial clarifications<a href="#appendix-F-9.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-9.1.1">add additional context for JWT client authentication and specifically recommend RFC7523bis<a href="#appendix-F-9.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-9.2">
-          <p id="appendix-F-9.2.1">Corrected an instance of "relying party" vs "resource server"<a href="#appendix-F-9.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-9.2.1">editorial clarifications and updates<a href="#appendix-F-9.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-9.3">
-          <p id="appendix-F-9.3.1">Add references to <code>client_secret_post</code> and <code>client_secret_basic</code> terms from RFC7591<a href="#appendix-F-9.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-9.3.1">clarify error responses in authorization endpoint and token endpoint<a href="#appendix-F-9.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-9.4">
-          <p id="appendix-F-9.4.1">Replaced "sanitize" language with treating as untrusted input<a href="#appendix-F-9.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-9.4.1">synced language from RFC9700 for AS open redirect considerations<a href="#appendix-F-9.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-9.5">
-          <p id="appendix-F-9.5.1">Clarified that native apps guidance applies primarily to mobile app platforms<a href="#appendix-F-9.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-9.5.1">applied RFC6750 erratas 3500 and 6613<a href="#appendix-F-9.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-9.6">
-          <p id="appendix-F-9.6.1">Clarify that there is no requirement that an AS supports public or confidential clients in particular<a href="#appendix-F-9.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-9.6.1">resolved ambiguity around repeated parameters<a href="#appendix-F-9.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-10">-13<a href="#appendix-F-10" class="pilcrow">¶</a></p>
+<p id="appendix-F-10">-14<a href="#appendix-F-10" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-11.1">
-          <p id="appendix-F-11.1.1">Updated references to RFC 9700<a href="#appendix-F-11.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-11.1.1">Editorial clarifications<a href="#appendix-F-11.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-11.2">
-          <p id="appendix-F-11.2.1">Updated and sorted list of OAuth extensions<a href="#appendix-F-11.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-11.2.1">Corrected an instance of "relying party" vs "resource server"<a href="#appendix-F-11.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-11.3">
-          <p id="appendix-F-11.3.1">Updated references to link to section numbers<a href="#appendix-F-11.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-11.3.1">Add references to <code>client_secret_post</code> and <code>client_secret_basic</code> terms from RFC7591<a href="#appendix-F-11.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-11.4">
+          <p id="appendix-F-11.4.1">Replaced "sanitize" language with treating as untrusted input<a href="#appendix-F-11.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-11.5">
+          <p id="appendix-F-11.5.1">Clarified that native apps guidance applies primarily to mobile app platforms<a href="#appendix-F-11.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-11.6">
+          <p id="appendix-F-11.6.1">Clarify that there is no requirement that an AS supports public or confidential clients in particular<a href="#appendix-F-11.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-12">-12<a href="#appendix-F-12" class="pilcrow">¶</a></p>
+<p id="appendix-F-12">-13<a href="#appendix-F-12" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-13.1">
-          <p id="appendix-F-13.1.1">Updated language around client registration to better reflect alternative registration methods such as those in use by OpenID Federation and open ecosystems<a href="#appendix-F-13.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-13.1.1">Updated references to RFC 9700<a href="#appendix-F-13.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-13.2">
-          <p id="appendix-F-13.2.1">Added DPoP and Step-Up Auth to appendix of extensions<a href="#appendix-F-13.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-13.2.1">Updated and sorted list of OAuth extensions<a href="#appendix-F-13.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-13.3">
-          <p id="appendix-F-13.3.1">Updated reference for case insensitivity of auth scheme to HTTP instead of ABNF<a href="#appendix-F-13.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-13.4">
-          <p id="appendix-F-13.4.1">Corrected an instance of "relying party" vs "client"<a href="#appendix-F-13.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-13.5">
-          <p id="appendix-F-13.5.1">Moved <code>client_id</code> requirement to the individual grant types<a href="#appendix-F-13.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-13.6">
-          <p id="appendix-F-13.6.1">Consolidated the descriptions of serialization methods to the appendix<a href="#appendix-F-13.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-13.3.1">Updated references to link to section numbers<a href="#appendix-F-13.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-14">-11<a href="#appendix-F-14" class="pilcrow">¶</a></p>
+<p id="appendix-F-14">-12<a href="#appendix-F-14" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-15.1">
-          <p id="appendix-F-15.1.1">Explicitly mention that Bearer is case insensitive<a href="#appendix-F-15.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-15.1.1">Updated language around client registration to better reflect alternative registration methods such as those in use by OpenID Federation and open ecosystems<a href="#appendix-F-15.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-15.2">
-          <p id="appendix-F-15.2.1">Recommend against defining custom scopes that conflict with known scopes<a href="#appendix-F-15.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-15.2.1">Added DPoP and Step-Up Auth to appendix of extensions<a href="#appendix-F-15.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-15.3">
-          <p id="appendix-F-15.3.1">Change client credentials to be required to be supported in the request body to avoid HTTP Basic authentication encoding interop issues<a href="#appendix-F-15.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-15.3.1">Updated reference for case insensitivity of auth scheme to HTTP instead of ABNF<a href="#appendix-F-15.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-15.4">
+          <p id="appendix-F-15.4.1">Corrected an instance of "relying party" vs "client"<a href="#appendix-F-15.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-15.5">
+          <p id="appendix-F-15.5.1">Moved <code>client_id</code> requirement to the individual grant types<a href="#appendix-F-15.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-15.6">
+          <p id="appendix-F-15.6.1">Consolidated the descriptions of serialization methods to the appendix<a href="#appendix-F-15.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-16">-10<a href="#appendix-F-16" class="pilcrow">¶</a></p>
+<p id="appendix-F-16">-11<a href="#appendix-F-16" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-17.1">
-          <p id="appendix-F-17.1.1">Clarify that the client id is an opaque string<a href="#appendix-F-17.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-17.1.1">Explicitly mention that Bearer is case insensitive<a href="#appendix-F-17.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-17.2">
-          <p id="appendix-F-17.2.1">Extensions may define additional error codes on a resource request<a href="#appendix-F-17.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-17.2.1">Recommend against defining custom scopes that conflict with known scopes<a href="#appendix-F-17.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-17.3">
-          <p id="appendix-F-17.3.1">Improved formatting for error field definitions<a href="#appendix-F-17.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.4">
-          <p id="appendix-F-17.4.1">Moved and expanded "scope" definition to introduction section<a href="#appendix-F-17.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.5">
-          <p id="appendix-F-17.5.1">Split access token section into structure and request<a href="#appendix-F-17.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.6">
-          <p id="appendix-F-17.6.1">Renamed b64token to token68 for consistency with RFC7235<a href="#appendix-F-17.6.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.7">
-          <p id="appendix-F-17.7.1">Restored content from old appendix B about application/x-www-form-urlencoded<a href="#appendix-F-17.7.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.8">
-          <p id="appendix-F-17.8.1">Clarified that clients must not parse access tokens<a href="#appendix-F-17.8.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.9">
-          <p id="appendix-F-17.9.1">Expanded text around when <code>redirect_uri</code> parameter is required in the authorization request<a href="#appendix-F-17.9.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.10">
-          <p id="appendix-F-17.10.1">Changed "permissions" to "privileges" in refresh token section for consistency<a href="#appendix-F-17.10.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.11">
-          <p id="appendix-F-17.11.1">Consolidated authorization code flow security considerations<a href="#appendix-F-17.11.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-17.12">
-          <p id="appendix-F-17.12.1">Clarified authorization code reuse - an authorization code can only obtain an access token once<a href="#appendix-F-17.12.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-17.3.1">Change client credentials to be required to be supported in the request body to avoid HTTP Basic authentication encoding interop issues<a href="#appendix-F-17.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-18">-09<a href="#appendix-F-18" class="pilcrow">¶</a></p>
+<p id="appendix-F-18">-10<a href="#appendix-F-18" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-19.1">
-          <p id="appendix-F-19.1.1">AS MUST NOT support CORS requests at authorization endpoint<a href="#appendix-F-19.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.1.1">Clarify that the client id is an opaque string<a href="#appendix-F-19.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.2">
-          <p id="appendix-F-19.2.1">more detail on asymmetric client authentication<a href="#appendix-F-19.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.2.1">Extensions may define additional error codes on a resource request<a href="#appendix-F-19.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.3">
-          <p id="appendix-F-19.3.1">sync CSRF description from security BCP<a href="#appendix-F-19.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.3.1">Improved formatting for error field definitions<a href="#appendix-F-19.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.4">
-          <p id="appendix-F-19.4.1">update and move sender-constrained access tokens section<a href="#appendix-F-19.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.4.1">Moved and expanded "scope" definition to introduction section<a href="#appendix-F-19.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.5">
-          <p id="appendix-F-19.5.1">sync client impersonating resource owner with security BCP<a href="#appendix-F-19.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.5.1">Split access token section into structure and request<a href="#appendix-F-19.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.6">
-          <p id="appendix-F-19.6.1">add reference to authorization request from redirect URI registration section<a href="#appendix-F-19.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.6.1">Renamed b64token to token68 for consistency with RFC7235<a href="#appendix-F-19.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.7">
-          <p id="appendix-F-19.7.1">sync refresh rotation section from security BCP<a href="#appendix-F-19.7.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.7.1">Restored content from old appendix B about application/x-www-form-urlencoded<a href="#appendix-F-19.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.8">
-          <p id="appendix-F-19.8.1">sync redirect URI matching text from security BCP<a href="#appendix-F-19.8.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.8.1">Clarified that clients must not parse access tokens<a href="#appendix-F-19.8.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.9">
-          <p id="appendix-F-19.9.1">updated references to RAR (RFC9396)<a href="#appendix-F-19.9.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.9.1">Expanded text around when <code>redirect_uri</code> parameter is required in the authorization request<a href="#appendix-F-19.9.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.10">
-          <p id="appendix-F-19.10.1">clarifications on URIs<a href="#appendix-F-19.10.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.10.1">Changed "permissions" to "privileges" in refresh token section for consistency<a href="#appendix-F-19.10.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.11">
-          <p id="appendix-F-19.11.1">removed redirect_uri from the token request<a href="#appendix-F-19.11.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.11.1">Consolidated authorization code flow security considerations<a href="#appendix-F-19.11.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-19.12">
-          <p id="appendix-F-19.12.1">expanded security considerations around code_verifier<a href="#appendix-F-19.12.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-19.13">
-          <p id="appendix-F-19.13.1">revised introduction section<a href="#appendix-F-19.13.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-19.12.1">Clarified authorization code reuse - an authorization code can only obtain an access token once<a href="#appendix-F-19.12.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-20">-08<a href="#appendix-F-20" class="pilcrow">¶</a></p>
+<p id="appendix-F-20">-09<a href="#appendix-F-20" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-21.1">
-          <p id="appendix-F-21.1.1">Updated acknowledgments<a href="#appendix-F-21.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.1.1">AS MUST NOT support CORS requests at authorization endpoint<a href="#appendix-F-21.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.2">
-          <p id="appendix-F-21.2.1">Swap "by a trusted party" with "by an outside party" in client ID definition<a href="#appendix-F-21.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.2.1">more detail on asymmetric client authentication<a href="#appendix-F-21.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.3">
-          <p id="appendix-F-21.3.1">Replaced "verify the identity of the resource owner" with "authenticate"<a href="#appendix-F-21.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.3.1">sync CSRF description from security BCP<a href="#appendix-F-21.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.4">
-          <p id="appendix-F-21.4.1">Clarified refresh token rotation to match RFC6819<a href="#appendix-F-21.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.4.1">update and move sender-constrained access tokens section<a href="#appendix-F-21.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.5">
-          <p id="appendix-F-21.5.1">Added appendix to hold application/x-www-form-urlencoded examples<a href="#appendix-F-21.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.5.1">sync client impersonating resource owner with security BCP<a href="#appendix-F-21.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.6">
-          <p id="appendix-F-21.6.1">Fixed references to entries in appendix<a href="#appendix-F-21.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.6.1">add reference to authorization request from redirect URI registration section<a href="#appendix-F-21.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.7">
-          <p id="appendix-F-21.7.1">Incorporated new "Phishing via AS" section from Security BCP<a href="#appendix-F-21.7.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.7.1">sync refresh rotation section from security BCP<a href="#appendix-F-21.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.8">
-          <p id="appendix-F-21.8.1">Rephrase description of the motivation for client authentication<a href="#appendix-F-21.8.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.8.1">sync redirect URI matching text from security BCP<a href="#appendix-F-21.8.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.9">
-          <p id="appendix-F-21.9.1">Moved "scope" parameter in token request into specific grant types to match OAuth 2.0<a href="#appendix-F-21.9.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.9.1">updated references to RAR (RFC9396)<a href="#appendix-F-21.9.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.10">
-          <p id="appendix-F-21.10.1">Updated Clickjacking and Open Redirection description from the latest version of the Security BCP<a href="#appendix-F-21.10.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.10.1">clarifications on URIs<a href="#appendix-F-21.10.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.11">
-          <p id="appendix-F-21.11.1">Moved normative requirements out of authorization code security considerations section<a href="#appendix-F-21.11.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.11.1">removed redirect_uri from the token request<a href="#appendix-F-21.11.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-21.12">
-          <p id="appendix-F-21.12.1">Security considerations clarifications, and removed a duplicate section<a href="#appendix-F-21.12.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-21.12.1">expanded security considerations around code_verifier<a href="#appendix-F-21.12.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-21.13">
+          <p id="appendix-F-21.13.1">revised introduction section<a href="#appendix-F-21.13.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-22">-07<a href="#appendix-F-22" class="pilcrow">¶</a></p>
+<p id="appendix-F-22">-08<a href="#appendix-F-22" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-23.1">
-          <p id="appendix-F-23.1.1">Removed "third party" from abstract<a href="#appendix-F-23.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-23.1.1">Updated acknowledgments<a href="#appendix-F-23.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-23.2">
-          <p id="appendix-F-23.2.1">Added MFA and passwordless as additional motiviations in introduction<a href="#appendix-F-23.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-23.2.1">Swap "by a trusted party" with "by an outside party" in client ID definition<a href="#appendix-F-23.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-23.3">
-          <p id="appendix-F-23.3.1">Mention PAR as one way redirect URI registration can happen<a href="#appendix-F-23.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-23.3.1">Replaced "verify the identity of the resource owner" with "authenticate"<a href="#appendix-F-23.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-23.4">
-          <p id="appendix-F-23.4.1">Added a reference to requiring CORS headers on the token endpoint<a href="#appendix-F-23.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-23.4.1">Clarified refresh token rotation to match RFC6819<a href="#appendix-F-23.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-23.5">
-          <p id="appendix-F-23.5.1">Updated reference to OMAP extension<a href="#appendix-F-23.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-23.5.1">Added appendix to hold application/x-www-form-urlencoded examples<a href="#appendix-F-23.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-23.6">
-          <p id="appendix-F-23.6.1">Fixed numbering in sequence diagram<a href="#appendix-F-23.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-23.6.1">Fixed references to entries in appendix<a href="#appendix-F-23.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-23.7">
+          <p id="appendix-F-23.7.1">Incorporated new "Phishing via AS" section from Security BCP<a href="#appendix-F-23.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-23.8">
+          <p id="appendix-F-23.8.1">Rephrase description of the motivation for client authentication<a href="#appendix-F-23.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-23.9">
+          <p id="appendix-F-23.9.1">Moved "scope" parameter in token request into specific grant types to match OAuth 2.0<a href="#appendix-F-23.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-23.10">
+          <p id="appendix-F-23.10.1">Updated Clickjacking and Open Redirection description from the latest version of the Security BCP<a href="#appendix-F-23.10.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-23.11">
+          <p id="appendix-F-23.11.1">Moved normative requirements out of authorization code security considerations section<a href="#appendix-F-23.11.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-23.12">
+          <p id="appendix-F-23.12.1">Security considerations clarifications, and removed a duplicate section<a href="#appendix-F-23.12.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-24">-06<a href="#appendix-F-24" class="pilcrow">¶</a></p>
+<p id="appendix-F-24">-07<a href="#appendix-F-24" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-25.1">
-          <p id="appendix-F-25.1.1">Removed "credentialed client" term<a href="#appendix-F-25.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-25.1.1">Removed "third party" from abstract<a href="#appendix-F-25.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-25.2">
-          <p id="appendix-F-25.2.1">Simplified definition of "confidential" and "public" clients<a href="#appendix-F-25.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-25.2.1">Added MFA and passwordless as additional motiviations in introduction<a href="#appendix-F-25.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-25.3">
-          <p id="appendix-F-25.3.1">Incorporated the <code>iss</code> response parameter referencing RFC9207<a href="#appendix-F-25.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-25.3.1">Mention PAR as one way redirect URI registration can happen<a href="#appendix-F-25.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-25.4">
-          <p id="appendix-F-25.4.1">Added section on access token validation by the RS<a href="#appendix-F-25.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-25.4.1">Added a reference to requiring CORS headers on the token endpoint<a href="#appendix-F-25.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-25.5">
-          <p id="appendix-F-25.5.1">Removed requirement for authorization servers to support all 3 redirect methods for native apps<a href="#appendix-F-25.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-25.5.1">Updated reference to OMAP extension<a href="#appendix-F-25.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-25.6">
-          <p id="appendix-F-25.6.1">Fixes for some references<a href="#appendix-F-25.6.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-25.7">
-          <p id="appendix-F-25.7.1">Updates HTTP references to RFC 9110<a href="#appendix-F-25.7.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-25.8">
-          <p id="appendix-F-25.8.1">Clarifies "authorization grant" term<a href="#appendix-F-25.8.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-25.9">
-          <p id="appendix-F-25.9.1">Clarifies client credential grant usage<a href="#appendix-F-25.9.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-25.10">
-          <p id="appendix-F-25.10.1">Clean up authorization code diagram<a href="#appendix-F-25.10.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-25.11">
-          <p id="appendix-F-25.11.1">Updated reference for application/x-www-form-urlencoded and removed outdated note about it not being in the IANA registry<a href="#appendix-F-25.11.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-25.6.1">Fixed numbering in sequence diagram<a href="#appendix-F-25.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-26">-05<a href="#appendix-F-26" class="pilcrow">¶</a></p>
+<p id="appendix-F-26">-06<a href="#appendix-F-26" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-27.1">
-          <p id="appendix-F-27.1.1">Added a section about the removal of the implicit flow<a href="#appendix-F-27.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-27.1.1">Removed "credentialed client" term<a href="#appendix-F-27.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-27.2">
-          <p id="appendix-F-27.2.1">Moved many normative requirements from security considerations into the appropriate inline sections<a href="#appendix-F-27.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-27.2.1">Simplified definition of "confidential" and "public" clients<a href="#appendix-F-27.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-27.3">
-          <p id="appendix-F-27.3.1">Reorganized and consolidated TLS language<a href="#appendix-F-27.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-27.3.1">Incorporated the <code>iss</code> response parameter referencing RFC9207<a href="#appendix-F-27.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-27.4">
-          <p id="appendix-F-27.4.1">Require TLS on redirect URIs except for localhost/custom URL scheme<a href="#appendix-F-27.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-27.4.1">Added section on access token validation by the RS<a href="#appendix-F-27.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-27.5">
-          <p id="appendix-F-27.5.1">Updated refresh token guidance to match security BCP<a href="#appendix-F-27.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-27.5.1">Removed requirement for authorization servers to support all 3 redirect methods for native apps<a href="#appendix-F-27.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-27.6">
+          <p id="appendix-F-27.6.1">Fixes for some references<a href="#appendix-F-27.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-27.7">
+          <p id="appendix-F-27.7.1">Updates HTTP references to RFC 9110<a href="#appendix-F-27.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-27.8">
+          <p id="appendix-F-27.8.1">Clarifies "authorization grant" term<a href="#appendix-F-27.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-27.9">
+          <p id="appendix-F-27.9.1">Clarifies client credential grant usage<a href="#appendix-F-27.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-27.10">
+          <p id="appendix-F-27.10.1">Clean up authorization code diagram<a href="#appendix-F-27.10.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-27.11">
+          <p id="appendix-F-27.11.1">Updated reference for application/x-www-form-urlencoded and removed outdated note about it not being in the IANA registry<a href="#appendix-F-27.11.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-28">-04<a href="#appendix-F-28" class="pilcrow">¶</a></p>
+<p id="appendix-F-28">-05<a href="#appendix-F-28" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-29.1">
-          <p id="appendix-F-29.1.1">Added explicit mention of not sending access tokens in URI query strings<a href="#appendix-F-29.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-29.1.1">Added a section about the removal of the implicit flow<a href="#appendix-F-29.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-29.2">
-          <p id="appendix-F-29.2.1">Clarifications on definition of client types<a href="#appendix-F-29.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-29.2.1">Moved many normative requirements from security considerations into the appropriate inline sections<a href="#appendix-F-29.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-29.3">
-          <p id="appendix-F-29.3.1">Consolidated text around loopback vs localhost<a href="#appendix-F-29.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-29.3.1">Reorganized and consolidated TLS language<a href="#appendix-F-29.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-29.4">
-          <p id="appendix-F-29.4.1">Editorial clarifications throughout the document<a href="#appendix-F-29.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-29.4.1">Require TLS on redirect URIs except for localhost/custom URL scheme<a href="#appendix-F-29.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-29.5">
+          <p id="appendix-F-29.5.1">Updated refresh token guidance to match security BCP<a href="#appendix-F-29.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-30">-03<a href="#appendix-F-30" class="pilcrow">¶</a></p>
+<p id="appendix-F-30">-04<a href="#appendix-F-30" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-31.1">
-          <p id="appendix-F-31.1.1">refactoring to collect all the grant types under the same top-level header in section 4<a href="#appendix-F-31.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-31.1.1">Added explicit mention of not sending access tokens in URI query strings<a href="#appendix-F-31.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-31.2">
-          <p id="appendix-F-31.2.1">Better split normative and security consideration text into the appropriate places, both moving text that was really security considerations out of the main part of the document, as well as pulling normative requirements from the security considerations sections into the appropriate part of the main document<a href="#appendix-F-31.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-31.2.1">Clarifications on definition of client types<a href="#appendix-F-31.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-31.3">
-          <p id="appendix-F-31.3.1">Incorporated many of the published errata on RFC6749<a href="#appendix-F-31.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-31.3.1">Consolidated text around loopback vs localhost<a href="#appendix-F-31.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-31.4">
-          <p id="appendix-F-31.4.1">Updated references to various RFCs<a href="#appendix-F-31.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-F-31.5">
-          <p id="appendix-F-31.5.1">Editorial clarifications throughout the document<a href="#appendix-F-31.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-31.4.1">Editorial clarifications throughout the document<a href="#appendix-F-31.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-F-32">-02<a href="#appendix-F-32" class="pilcrow">¶</a></p>
-<p id="appendix-F-33">-01<a href="#appendix-F-33" class="pilcrow">¶</a></p>
-<p id="appendix-F-34">-00<a href="#appendix-F-34" class="pilcrow">¶</a></p>
+<p id="appendix-F-32">-03<a href="#appendix-F-32" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-F-35.1">
-          <p id="appendix-F-35.1.1">initial revision<a href="#appendix-F-35.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-F-33.1">
+          <p id="appendix-F-33.1.1">refactoring to collect all the grant types under the same top-level header in section 4<a href="#appendix-F-33.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-33.2">
+          <p id="appendix-F-33.2.1">Better split normative and security consideration text into the appropriate places, both moving text that was really security considerations out of the main part of the document, as well as pulling normative requirements from the security considerations sections into the appropriate part of the main document<a href="#appendix-F-33.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-33.3">
+          <p id="appendix-F-33.3.1">Incorporated many of the published errata on RFC6749<a href="#appendix-F-33.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-33.4">
+          <p id="appendix-F-33.4.1">Updated references to various RFCs<a href="#appendix-F-33.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-33.5">
+          <p id="appendix-F-33.5.1">Editorial clarifications throughout the document<a href="#appendix-F-33.5.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-F-34">-02<a href="#appendix-F-34" class="pilcrow">¶</a></p>
+<p id="appendix-F-35">-01<a href="#appendix-F-35" class="pilcrow">¶</a></p>
+<p id="appendix-F-36">-00<a href="#appendix-F-36" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-F-37.1">
+          <p id="appendix-F-37.1.1">initial revision<a href="#appendix-F-37.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
