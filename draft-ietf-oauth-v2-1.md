@@ -101,6 +101,7 @@ informative:
   RFC9396:
   RFC9449:
   RFC9470:
+  RFC9728:
   RFC10017:
   RFC10070:
   I-D.bradley-oauth-jwt-encoded-state:
