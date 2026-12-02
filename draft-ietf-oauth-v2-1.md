@@ -4046,10 +4046,10 @@ The following is a non-normative list of changes from OAuth 2.0:
 * Redirect URIs must be compared using exact string matching
   as per {{Section 4.1.3 of RFC9700}}
 * The Implicit grant (`response_type=token`) is omitted from this specification
+  as per {{Section 2.1.2 of RFC9700}}
 * Access token values are restricted to the `token68` syntax, rather than
   any visible ASCII character, so that they can always be used with
   HTTP authentication schemes such as `Bearer` and `DPoP`
-  as per {{Section 2.1.2 of RFC9700}}
 * The Resource Owner Password Credentials grant is omitted from this specification
   as per {{Section 2.4 of RFC9700}}
 * Bearer token usage omits the use of bearer tokens in the query string of URIs
