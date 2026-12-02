@@ -1918,6 +1918,12 @@ by {{query-string-serialization}}:
      :     The client is not authorized to request an authorization
            code using this method.
 
+     "invalid_client":
+     :     The authorization server is unable to process requests
+           from the client identified in the request due to some
+           reason other than an invalid redirect URI. (An invalid
+           redirect URI would be rejected earlier as described above.)
+
      "access_denied":
      :     The resource owner or authorization server denied the
            request.
