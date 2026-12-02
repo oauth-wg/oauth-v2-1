@@ -89,16 +89,20 @@ informative:
   RFC7662:
   RFC8414:
   RFC8628:
+  RFC8693:
   RFC8705:
   RFC8707:
   RFC9068:
+  RFC9101:
   RFC9112:
     display: HTTP/1.1
   RFC9126:
+  RFC9278:
   RFC9396:
   RFC9449:
   RFC9470:
   RFC10017:
+  RFC10070:
   I-D.bradley-oauth-jwt-encoded-state:
   I-D.ietf-oauth-rfc7523bis:
   I-D.ietf-oauth-attestation-based-client-auth:
