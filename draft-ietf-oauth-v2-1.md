@@ -97,18 +97,17 @@ informative:
   RFC9112:
     display: HTTP/1.1
   RFC9126:
-  RFC9278:
   RFC9396:
   RFC9449:
   RFC9470:
   RFC9728:
   RFC10017:
+  RFC10027:
   RFC10070:
   I-D.bradley-oauth-jwt-encoded-state:
   I-D.ietf-oauth-rfc7523bis:
   I-D.ietf-oauth-attestation-based-client-auth:
   I-D.ietf-oauth-client-id-metadata-document:
-
   WHATWG.WebMessaging:
     title: "HTML Living Standard: Cross-document messaging"
     target: https://html.spec.whatwg.org/multipage/web-messaging.html
@@ -714,8 +713,9 @@ from eavesdropping, which enables replay
 (e.g., see {{client-secret}}, {{authorization_codes}}, {{token-endpoint}}, and {{bearer-tokens}}).
 
 All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST use the `https` scheme
-except for loopback interface redirect URIs,
-which MAY use the `http` scheme.
+except for loopback interface redirect URIs
+which MAY use the `http` scheme,
+and private-use URI scheme redirect URIs of native apps as described in {{private-use-uri-scheme}}.
 When using `https`, TLS certificates MUST be checked
 according to {{Section 4.3.4 of HTTP}}.
 At the time of this writing,
@@ -752,7 +752,7 @@ endpoint discovery).  Some of these behaviors are defined in optional
 extensions that implementations can choose to use, such as:
 
 * {{RFC8414}}: Authorization Server Metadata, defining an endpoint clients can use to look up the information needed to interact with a particular authorization server
-* {{RFC9278}}: Protected Resource Metadata, defining an endpoint clients can use to look up information needed to interact with a particular resource server
+* {{RFC9728}}: Protected Resource Metadata, defining an endpoint clients can use to look up information needed to interact with a particular resource server
 * {{I-D.ietf-oauth-client-id-metadata-document}}: Client ID Metadata Document, defining an endpoint clients can use to identify themselves to an authorization server without prior registration
 * {{RFC7591}}: Dynamic Client Registration, providing a mechanism for programmatically registering clients with an authorization server
 * {{RFC7592}}: Dynamic Client Management, providing a mechanism for updating dynamically registered client information
