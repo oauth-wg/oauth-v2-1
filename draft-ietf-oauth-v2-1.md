@@ -714,7 +714,6 @@ from eavesdropping, which enables replay
 
 All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST use the `https` scheme
 except for loopback interface redirect URIs
-which MAY use the `http` scheme,
 and private-use URI scheme redirect URIs of native apps as described in {{private-use-uri-scheme}}.
 When using `https`, TLS certificates MUST be checked
 according to {{Section 4.3.4 of HTTP}}.
