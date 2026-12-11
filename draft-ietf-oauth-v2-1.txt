@@ -2061,9 +2061,9 @@ Table of Contents
    "code":  REQUIRED.  The authorization code received from the
       authorization server.
 
-   "code_verifier":  REQUIRED, if the code_challenge parameter was
-      included in the authorization request.  MUST NOT be used
-      otherwise.  The original code verifier string.
+   "code_verifier":  REQUIRED if the code_challenge parameter was
+      included in the authorization request.  The original code verifier
+      string.
 
    "client_id":  REQUIRED, if the client is not authenticating with the
       authorization server as described in Section 3.2.1.
@@ -2102,17 +2102,13 @@ Table of Contents
 
    *  verify that the code_verifier parameter is present if and only if
       a code_challenge parameter was present in the authorization
-      request,
+      request, and
 
    *  if a code_verifier is present, verify the code_verifier by
       calculating the code challenge from the received code_verifier and
       comparing it with the previously associated code_challenge, after
       first transforming it according to the code_challenge_method
-      method specified by the client, and
-
-   *  reject the token request if there was no code_challenge in the
-      authorization request associated with the authorization code in
-      the token request.
+      method specified by the client
 
    See Section 10.2 for details on backward compatibility with OAuth 2.0
    clients regarding the redirect_uri parameter in the token request.
