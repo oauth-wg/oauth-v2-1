@@ -2731,6 +2731,9 @@ Table of Contents
    background for the protocol design, is provided by [RFC6819] and
    [RFC9700].
 
+   Security of cross-device flows, such as the Device Authorization
+   Grant [RFC8628], is addressed in [RFC10027].
+
 7.1.  Access Token Security Considerations
 
 7.1.1.  Security Threats
@@ -3231,6 +3234,12 @@ Table of Contents
    resources and to revoke those grants (see [RFC7009]), thereby
    limiting the window of exposure if a resource owner is deceived into
    approving a malicious authorization request.
+
+   Cross-device flows, such as the Device Authorization Grant [RFC8628],
+   are particularly susceptible to consent phishing, since an attacker
+   can initiate the flow on their own device and induce the resource
+   owner to complete authorization on another device.  See [RFC10027]
+   for threats and mitigations specific to cross-device flows.
 
 7.10.  Cross-Site Request Forgery
 
@@ -4527,6 +4536,11 @@ Table of Contents
               DOI 10.17487/RFC10017, August 2026,
               <https://www.rfc-editor.org/rfc/rfc10017>.
 
+   [RFC10027] Kasselman, P., Fett, D., and F. Skokan, "Best Current
+              Practice for Security of Cross-Device Flows", BCP 247,
+              RFC 10027, DOI 10.17487/RFC10027, August 2026,
+              <https://www.rfc-editor.org/rfc/rfc10027>.
+
    [RFC10070] Jones, M.B., Campbell, B., Mortimore, C., and F. Skokan,
               "Updates to OAuth 2.0 JSON Web Token (JWT) Client
               Authentication and Assertion-Based Authorization Grants",
@@ -4798,7 +4812,8 @@ Appendix D.  Extensions
          limited input capability to obtain an access token.  This is
          commonly used by smart TV apps or devices such as hardware
          video encoders that can stream video to a streaming video
-         service.
+         service.  Security considerations for this and other cross-
+         device flows are described in [RFC10027].
 
    *  [RFC8693]: OAuth 2.0 Token Exchange
 
@@ -4892,8 +4907,8 @@ Appendix E.  Acknowledgements
    Jacobsen, George Fletcher, Goutam Adwant, Jeremy Tennant, Johannes
    Koch, Joseph Heenan, Justin Richer, Karsten Meyer zu Selhausen,
    Lauritz Holtmann, Max Gerber, Michael Jones, Michael Peck, Nick
-   Watson, Rifat Jumagulov, Roberto Polli, Shon T.  Urbas, Tim Würtele,
-   and Vittorio Bertocci.
+   Watson, Pieter Kasselman, Rifat Jumagulov, Roberto Polli, Shon T.
+   Urbas, Tim Würtele, and Vittorio Bertocci.
 
    Discussions around this specification have also occurred at the OAuth
    Security Workshop in 2021 and 2022.  The authors thank the organizers
@@ -4906,6 +4921,9 @@ Appendix F.  Document History
    This section is to be removed before publishing as an RFC.
 
    -18
+
+   *  Add reference to RFC 10027 in the context of consent phishing (see
+      https://github.com/oauth-wg/oauth-v2-1/issues/285)
 
    *  Restricted access token values to the token68 syntax so they can
       always be used with HTTP authentication schemes

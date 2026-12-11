@@ -4562,6 +4562,8 @@ browser-based application, and native application.<a href="#section-7-1" class="
 <p id="section-7-2">A comprehensive OAuth security model and analysis, as well as
 background for the protocol design, is provided by
 <span>[<a href="#RFC6819" class="cite xref">RFC6819</a>]</span> and <span>[<a href="#RFC9700" class="cite xref">RFC9700</a>]</span>.<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-3">Security of cross-device flows, such as the Device Authorization Grant
+<span>[<a href="#RFC8628" class="cite xref">RFC8628</a>]</span>, is addressed in <span>[<a href="#RFC10027" class="cite xref">RFC10027</a>]</span>.<a href="#section-7-3" class="pilcrow">¶</a></p>
 <div id="access-token-security-considerations">
 <section id="section-7.1">
         <h3 id="name-access-token-security-consi">
@@ -5138,6 +5140,11 @@ to view the set of clients that have been granted access to their
 resources and to revoke those grants (see <span>[<a href="#RFC7009" class="cite xref">RFC7009</a>]</span>), thereby
 limiting the window of exposure if a resource owner is deceived into
 approving a malicious authorization request.<a href="#section-7.9-5" class="pilcrow">¶</a></p>
+<p id="section-7.9-6">Cross-device flows, such as the Device Authorization Grant <span>[<a href="#RFC8628" class="cite xref">RFC8628</a>]</span>,
+are particularly susceptible to consent phishing, since an attacker can
+initiate the flow on their own device and induce the resource owner to
+complete authorization on another device. See <span>[<a href="#RFC10027" class="cite xref">RFC10027</a>]</span> for threats
+and mitigations specific to cross-device flows.<a href="#section-7.9-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="csrf_countermeasures">
@@ -6468,6 +6475,10 @@ work is based upon. No changes to those registries are required by this specific
         <dd>
 <span class="refAuthor">Parecki, A.</span>, <span class="refAuthor">De Ryck, P.</span>, and <span class="refAuthor">D. Waite</span>, <span class="refTitle">"OAuth 2.0 for Browser-Based Applications"</span>, <span class="seriesInfo">BCP 212</span>, <span class="seriesInfo">RFC 10017</span>, <span class="seriesInfo">DOI 10.17487/RFC10017</span>, <time datetime="2026-08" class="refDate">August 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10017">https://www.rfc-editor.org/rfc/rfc10017</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC10027">[RFC10027]</dt>
+        <dd>
+<span class="refAuthor">Kasselman, P.</span>, <span class="refAuthor">Fett, D.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Best Current Practice for Security of Cross-Device Flows"</span>, <span class="seriesInfo">BCP 247</span>, <span class="seriesInfo">RFC 10027</span>, <span class="seriesInfo">DOI 10.17487/RFC10027</span>, <time datetime="2026-08" class="refDate">August 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10027">https://www.rfc-editor.org/rfc/rfc10027</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC10070">[RFC10070]</dt>
         <dd>
 <span class="refAuthor">Jones, M.B.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Mortimore, C.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants"</span>, <span class="seriesInfo">RFC 10070</span>, <span class="seriesInfo">DOI 10.17487/RFC10070</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10070">https://www.rfc-editor.org/rfc/rfc10070</a>&gt;</span>. </dd>
@@ -6877,7 +6888,7 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
           <p id="appendix-D-2.6.1"><span>[<a href="#RFC8628" class="cite xref">RFC8628</a>]</span>: OAuth 2.0 Device Authorization Grant<a href="#appendix-D-2.6.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-2.6.2.1">
-              <p id="appendix-D-2.6.2.1.1">The Device Authorization Grant (formerly known as the Device Flow) is an extension that enables devices with no browser or limited input capability to obtain an access token. This is commonly used by smart TV apps or devices such as hardware video encoders that can stream video to a streaming video service.<a href="#appendix-D-2.6.2.1.1" class="pilcrow">¶</a></p>
+              <p id="appendix-D-2.6.2.1.1">The Device Authorization Grant (formerly known as the Device Flow) is an extension that enables devices with no browser or limited input capability to obtain an access token. This is commonly used by smart TV apps or devices such as hardware video encoders that can stream video to a streaming video service. Security considerations for this and other cross-device flows are described in <span>[<a href="#RFC10027" class="cite xref">RFC10027</a>]</span>.<a href="#appendix-D-2.6.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -6978,7 +6989,7 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
 <a href="#appendix-E" class="section-number selfRef">Appendix E. </a><a href="#name-acknowledgements" class="section-name selfRef">Acknowledgements</a>
       </h2>
 <p id="appendix-E-1">This specification is the work of the OAuth Working Group, and its starting point was based on the contents of the following specifications: OAuth 2.0 Authorization Framework (RFC 6749), OAuth 2.0 for Native Apps (RFC 8252), OAuth Security Best Current Practice, and OAuth 2.0 for Browser-Based Applications. The editors would like to thank everyone involved in the creation of those specifications upon which this is built.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
-<p id="appendix-E-2">The editors would also like to thank the following individuals for their ideas, feedback, corrections, and wording that helped shape this version of the specification: Andrii Deinega, Bob Hamburg, Brian Campbell, Brian Pontarelli, Brock Allen, Christian Bartz, Daniel Fett, Deng Chao, Emelia Smith, Falko, Filip Skokan, Frederik Krogsdal Jacobsen, George Fletcher, Goutam Adwant, Jeremy Tennant, Johannes Koch, Joseph Heenan, Justin Richer, Karsten Meyer zu Selhausen, Lauritz Holtmann, Max Gerber, Michael Jones, Michael Peck, Nick Watson, Rifat Jumagulov, Roberto Polli, Shon T. Urbas, Tim Würtele, and Vittorio Bertocci.<a href="#appendix-E-2" class="pilcrow">¶</a></p>
+<p id="appendix-E-2">The editors would also like to thank the following individuals for their ideas, feedback, corrections, and wording that helped shape this version of the specification: Andrii Deinega, Bob Hamburg, Brian Campbell, Brian Pontarelli, Brock Allen, Christian Bartz, Daniel Fett, Deng Chao, Emelia Smith, Falko, Filip Skokan, Frederik Krogsdal Jacobsen, George Fletcher, Goutam Adwant, Jeremy Tennant, Johannes Koch, Joseph Heenan, Justin Richer, Karsten Meyer zu Selhausen, Lauritz Holtmann, Max Gerber, Michael Jones, Michael Peck, Nick Watson, Pieter Kasselman, Rifat Jumagulov, Roberto Polli, Shon T. Urbas, Tim Würtele, and Vittorio Bertocci.<a href="#appendix-E-2" class="pilcrow">¶</a></p>
 <p id="appendix-E-3">Discussions around this specification have also occurred at the OAuth Security Workshop in 2021 and 2022. The authors thank the organizers of the workshop (Guido Schmitz, Steinar Noem, and Daniel Fett) for hosting an event that's conducive to collaboration and community input.<a href="#appendix-E-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -6991,10 +7002,13 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
 <p id="appendix-F-2">-18<a href="#appendix-F-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-3.1">
-          <p id="appendix-F-3.1.1">Restricted access token values to the <code>token68</code> syntax so they can always be used with HTTP authentication schemes<a href="#appendix-F-3.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-3.1.1">Add reference to RFC 10027 in the context of consent phishing (see https://github.com/oauth-wg/oauth-v2-1/issues/285)<a href="#appendix-F-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-3.2">
-          <p id="appendix-F-3.2.1">Updated list of extensions<a href="#appendix-F-3.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-3.2.1">Restricted access token values to the <code>token68</code> syntax so they can always be used with HTTP authentication schemes<a href="#appendix-F-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.3">
+          <p id="appendix-F-3.3.1">Updated list of extensions<a href="#appendix-F-3.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="appendix-F-4">-17<a href="#appendix-F-4" class="pilcrow">¶</a></p>
