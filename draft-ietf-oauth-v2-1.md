@@ -2006,8 +2006,8 @@ If this value is set, the following additional token request parameters beyond {
      authorization server.
 
 "code_verifier":
-:    REQUIRED, if the `code_challenge` parameter was included in the authorization
-     request. MUST NOT be used otherwise. The original code verifier string.
+:    REQUIRED if the `code_challenge` parameter was included in the authorization
+     request. The original code verifier string.
 
 "client_id":
 :    REQUIRED, if the client is not authenticating with the authorization server
@@ -2047,16 +2047,12 @@ In addition to the processing rules in {{token-request}}, the authorization serv
 *  verify that the authorization code is valid,
 
 *  verify that the `code_verifier` parameter is present if and only if a
-   `code_challenge` parameter was present in the authorization request,
+   `code_challenge` parameter was present in the authorization request, and
 
 *  if a `code_verifier` is present, verify the `code_verifier` by calculating
    the code challenge from the received `code_verifier` and comparing it with
    the previously associated `code_challenge`, after first transforming it
-   according to the `code_challenge_method` method specified by the client, and
-
-*  reject the token request if there was no `code_challenge` in the
-   authorization request associated with the authorization code in the
-   token request.
+   according to the `code_challenge_method` method specified by the client
 
 See {{redirect-uri-in-token-request}} for details on backward compatibility
 with OAuth 2.0 clients regarding the `redirect_uri` parameter in the token request.
