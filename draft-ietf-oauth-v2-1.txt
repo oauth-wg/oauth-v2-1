@@ -6,9 +6,9 @@ OAuth Working Group                                             D. Hardt
 Internet-Draft                                                     Hellō
 Obsoletes: 6749, 6750 (if approved)                      A. Parecki, Ed.
 Intended status: Standards Track                                    Okta
-Expires: 5 June 2027                                      T. Lodderstedt
+Expires: 14 June 2027                                     T. Lodderstedt
                                                                   SPRIND
-                                                         2 December 2026
+                                                        11 December 2026
 
 
                  The OAuth 2.1 Authorization Framework
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 June 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -1460,7 +1460,6 @@ Table of Contents
 
    grant_type=authorization_code\
    &code=SplxlOBeZQQYbYS6WxSbIA\
-   &redirect_uri=https%3A%2F%2Fclient%2Eexample%2Ecom%2Fcb\
    &code_verifier=\
    3641a2d12d66101249cdf7a79c000c1f8c05d2aafcf14bf146497bed
 
@@ -2603,9 +2602,9 @@ Table of Contents
 
 6.1.1.  Registered Access Token Types
 
-   [RFC6750] establishes a common registry, the "OAuth Extensions Error
-   Registry" (Section 11.4 of [RFC6749]), for error values to be shared
-   among OAuth token authentication schemes.
+   Section 11.4 of [RFC6749] establishes a common registry, the "OAuth
+   Extensions Error Registry", for error values to be shared among OAuth
+   token authentication schemes.
 
    New authentication schemes designed primarily for OAuth token
    authentication SHOULD define a mechanism for providing an error
@@ -4888,8 +4887,8 @@ Appendix E.  Acknowledgements
    Jacobsen, George Fletcher, Goutam Adwant, Jeremy Tennant, Johannes
    Koch, Joseph Heenan, Justin Richer, Karsten Meyer zu Selhausen,
    Lauritz Holtmann, Max Gerber, Michael Jones, Michael Peck, Nick
-   Watson, Roberto Polli, Shon T.  Urbas, Tim Würtele, and Vittorio
-   Bertocci.
+   Watson, Rifat Jumagulov, Roberto Polli, Shon T.  Urbas, Tim Würtele,
+   and Vittorio Bertocci.
 
    Discussions around this specification have also occurred at the OAuth
    Security Workshop in 2021 and 2022.  The authors thank the organizers
