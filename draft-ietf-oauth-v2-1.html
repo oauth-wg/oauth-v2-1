@@ -12,7 +12,7 @@
        The OAuth 2.1 authorization framework enables an
 application to obtain limited access to a protected resource, either on
 behalf of a resource owner by orchestrating an approval interaction
-between the resource owner and an authorization service, or by allowing the
+between the resource owner and an authorization server, or by allowing the
 application to obtain access on its own behalf.  This
 specification replaces and obsoletes the OAuth 2.0 Authorization
 Framework described in RFC 6749 and the Bearer Token Usage in RFC 6750. 
@@ -1099,7 +1099,7 @@ svg {
 <p id="section-abstract-1">The OAuth 2.1 authorization framework enables an
 application to obtain limited access to a protected resource, either on
 behalf of a resource owner by orchestrating an approval interaction
-between the resource owner and an authorization service, or by allowing the
+between the resource owner and an authorization server, or by allowing the
 application to obtain access on its own behalf.  This
 specification replaces and obsoletes the OAuth 2.0 Authorization
 Framework described in RFC 6749 and the Bearer Token Usage in RFC 6750.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
@@ -2112,7 +2112,7 @@ to handle the case of a refresh token expiring at an arbitrary time.<a href="#se
           </h4>
 <p id="section-1.3.3-1">The client credentials or other forms of client authentication
 (e.g., a private key used to sign a JWT, as described in <span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span>
-and its update <span>[<a href="#I-D.ietf-oauth-rfc7523bis" class="cite xref">I-D.ietf-oauth-rfc7523bis</a>]</span>)
+and its update <span>[<a href="#RFC10070" class="cite xref">RFC10070</a>]</span>)
 can be used as an authorization grant when the authorization scope is
 limited to the protected resources under the control of the client,
 or to protected resources previously arranged with the authorization
@@ -2287,9 +2287,9 @@ to protect the exchange of cleartext credentials and tokens
 either in the content or in header fields
 from eavesdropping, which enables replay
 (e.g., see <a href="#client-secret" class="auto internal xref">Section 2.4.1</a>, <a href="#authorization_codes" class="auto internal xref">Section 7.5.1</a>, <a href="#token-endpoint" class="auto internal xref">Section 3.2</a>, and <a href="#bearer-tokens" class="auto internal xref">Section 1.4.2</a>).<a href="#section-1.5-1" class="pilcrow">¶</a></p>
-<p id="section-1.5-2">All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST NOT use the http scheme except for native clients that use loopback interface redirection
-except for loopback interface redirect URIs
-and private-use URI scheme redirect URIs of native apps as described in <a href="#private-use-uri-scheme" class="auto internal xref">Section 8.4.3</a>.
+<p id="section-1.5-2">OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST NOT use the <code>http</code> scheme,
+except for loopback interface redirect URIs of native apps
+as described in <a href="#loopback-interface-redirection" class="auto internal xref">Section 8.4.2</a>.
 When using <code>https</code>, TLS certificates MUST be checked
 according to <span><a href="https://rfc-editor.org/rfc/rfc9110#section-4.3.4" class="relref">Section 4.3.4</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>.
 At the time of this writing,
@@ -2716,14 +2716,14 @@ form of client authentication meeting its security requirements
 <p id="section-2.4-3">It is RECOMMENDED to use asymmetric (public-key-based) methods for
 client authentication, such as mTLS <span>[<a href="#RFC8705" class="cite xref">RFC8705</a>]</span> or signed JWTs
 ("Private Key JWT") in accordance with <span>[<a href="#RFC7521" class="cite xref">RFC7521</a>]</span>, <span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span>,
-and their update <span>[<a href="#I-D.ietf-oauth-rfc7523bis" class="cite xref">I-D.ietf-oauth-rfc7523bis</a>]</span>
+and their update <span>[<a href="#RFC10070" class="cite xref">RFC10070</a>]</span>
 (defined in <span>[<a href="#OpenID.Connect" class="cite xref">OpenID.Connect</a>]</span> as the client authentication method <code>private_key_jwt</code>).
 When such methods for client authentication are used, authorization
 servers do not need to store sensitive symmetric keys, which makes these
 methods more robust against a number of attacks and enables clients
 to manage their own keys and key rotation.<a href="#section-2.4-3" class="pilcrow">¶</a></p>
 <p id="section-2.4-4">When using JWT-based client authentication, clients and authorization servers
-MUST follow the updated guidance around <code>aud</code> values in <span>[<a href="#I-D.ietf-oauth-rfc7523bis" class="cite xref">I-D.ietf-oauth-rfc7523bis</a>]</span>.<a href="#section-2.4-4" class="pilcrow">¶</a></p>
+MUST follow the updated guidance around <code>aud</code> values in <span>[<a href="#RFC10070" class="cite xref">RFC10070</a>]</span>.<a href="#section-2.4-4" class="pilcrow">¶</a></p>
 <p id="section-2.4-5">When client authentication is not possible, the authorization server
 SHOULD employ other means to validate the client's identity -- for
 example, by requiring the registration of the client redirect URI
@@ -2829,7 +2829,7 @@ authentication methods, the authorization server MUST define a
 mapping between the client identifier (registration record) and
 the authentication scheme.<a href="#section-2.4.2-1" class="pilcrow">¶</a></p>
 <p id="section-2.4.2-2">Some additional authentication methods such as mTLS <span>[<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>
-and Private Key JWT (<span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span>, <span>[<a href="#I-D.ietf-oauth-rfc7523bis" class="cite xref">I-D.ietf-oauth-rfc7523bis</a>]</span>)
+and Private Key JWT (<span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span>, <span>[<a href="#RFC10070" class="cite xref">RFC10070</a>]</span>)
 are defined in the
 "<a href="https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#token-endpoint-auth-method">OAuth Token Endpoint Authentication Methods</a>" registry,
 and may be useful as generic client authentication methods beyond
@@ -3193,8 +3193,7 @@ in the WWW-Authenticate header field.<a href="#section-3.2.4-2.2.2.4.1" class="p
                 <dd class="break"></dd>
 <dt id="section-3.2.4-2.2.2.5">"invalid_grant":</dt>
                 <dd style="margin-left: 1.5em" id="section-3.2.4-2.2.2.6">
-                  <p id="section-3.2.4-2.2.2.6.1">The provided authorization grant (e.g., authorization
-code, resource owner credentials) or refresh token is
+                  <p id="section-3.2.4-2.2.2.6.1">The provided authorization grant or refresh token is
 invalid, expired, revoked, does not match the redirect
 URI used in the authorization request, or was issued to
 another client.<a href="#section-3.2.4-2.2.2.6.1" class="pilcrow">¶</a></p>
@@ -3319,7 +3318,7 @@ browser) and capable of receiving incoming requests (via redirection) from the a
    ^    v                                         |      |
  +---------+                                      |      |
  |         |&gt;---(4)-- Authorization Code ---------'      |
- |  Client |          &amp; Redirect URI                     |
+ |  Client |          &amp; Code Verifier                    |
  |         |                                             |
  |         |&lt;---(5)----- Access Token -------------------'
  +---------+       (w/ Optional Refresh Token)
@@ -3349,13 +3348,10 @@ browser) and capable of receiving incoming requests (via redirection) from the a
      server's token endpoint by including the authorization code
      received in the previous step, and including its code verifier.
      When making the request, the
-     client authenticates with the authorization server if it can.  The client
-     includes the redirect URI used to obtain the authorization
-     code for verification.<a href="#section-4.1-9" class="pilcrow">¶</a></p>
+     client authenticates with the authorization server if it can.<a href="#section-4.1-9" class="pilcrow">¶</a></p>
 <p id="section-4.1-10">(5)  The authorization server authenticates the client when possible, validates the
-     authorization code, validates the code verifier, and ensures that the redirect URI
-     received matches the URI used to redirect the user agent to the client in
-     step (3).  If valid, the authorization server responds with
+     authorization code, and validates the code verifier.
+     If valid, the authorization server responds with
      an access token and, optionally, a refresh token.<a href="#section-4.1-10" class="pilcrow">¶</a></p>
 <div id="authorization-request">
 <section id="section-4.1.1">
@@ -3805,7 +3801,7 @@ code was issued to the <code>client_id</code> in the request,<a href="#section-4
               <p id="section-4.1.3-9.4.1">if a <code>code_verifier</code> is present, verify the <code>code_verifier</code> by calculating
 the code challenge from the received <code>code_verifier</code> and comparing it with
 the previously associated <code>code_challenge</code>, after first transforming it
-according to the <code>code_challenge_method</code> method specified by the client<a href="#section-4.1.3-9.4.1" class="pilcrow">¶</a></p>
+according to the <code>code_challenge_method</code> method specified by the client.<a href="#section-4.1.3-9.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 <p id="section-4.1.3-10">See <a href="#redirect-uri-in-token-request" class="auto internal xref">Section 10.2</a> for details on backward compatibility
@@ -4967,9 +4963,9 @@ interception by attackers who can read the authorization request
 (Attacker A4 in <span>[<a href="#RFC9700" class="cite xref">RFC9700</a>]</span>), as the code verifier is transmitted
 in plaintext in the authorization request.<a href="#section-7.5.2-1" class="pilcrow">¶</a></p>
 <p id="section-7.5.2-2">Historical arguments for supporting the <code>plain</code> method (devices lacking cryptographic
-hashing capabilities) are obsoleted by OAuth 2.1's requirement for TLS 1.2+,
-which mandates SHA-256 support for certificate validation. Any device capable
-of implementing OAuth 2.1 necessarily supports SHA-256.<a href="#section-7.5.2-2" class="pilcrow">¶</a></p>
+hashing capabilities) no longer apply: OAuth 2.1 requires TLS
+(<a href="#communication-security" class="auto internal xref">Section 1.5</a>), and current versions of TLS require SHA-256
+support. Any device capable of implementing OAuth 2.1 necessarily supports SHA-256.<a href="#section-7.5.2-2" class="pilcrow">¶</a></p>
 <p id="section-7.5.2-3">Authorization servers that support the <code>plain</code> code challenge method create an
 unverifiable downgrade attack vector, as servers cannot distinguish legitimate
 constrained clients from attacker-modified requests claiming to be constrained.<a href="#section-7.5.2-3" class="pilcrow">¶</a></p>
@@ -5251,7 +5247,7 @@ gain access to the application device or its data, cause denial of
 service, or introduce a wide range of malicious side effects.<a href="#section-7.12-1" class="pilcrow">¶</a></p>
 <p id="section-7.12-2">The authorization server and client MUST treat parameters received
 as potentially malicious external input and apply appropriate protections,
-in particular, the access token, and values of the the <code>state</code> and <code>redirect_uri</code> parameters.<a href="#section-7.12-2" class="pilcrow">¶</a></p>
+in particular, the access token, and values of the <code>state</code> and <code>redirect_uri</code> parameters.<a href="#section-7.12-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="open-redirectors">
@@ -5417,9 +5413,8 @@ issuers (as in some open banking schemes), and, due to the tight integration wit
 the client registration, it is harder to deploy automatically.<a href="#section-7.15.2-3" class="pilcrow">¶</a></p>
 <p id="section-7.15.2-4">Furthermore, an attacker might be able to circumvent the protection offered by
 this defense by registering a new client with the "honest" AS using the redirect
-URI that the client assigned to the attacker's AS. The attacker could then run
-the attack as described above, replacing the
-client ID with the client ID of their newly created client.<a href="#section-7.15.2-4" class="pilcrow">¶</a></p>
+URI that the client assigned to the attacker's AS. The attacker could then
+replace the client ID in a request with the client ID of their newly created client.<a href="#section-7.15.2-4" class="pilcrow">¶</a></p>
 <p id="section-7.15.2-5">This defense SHOULD therefore only be used if other options are not available.<a href="#section-7.15.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -5537,7 +5532,7 @@ the authorization request in the device's browser and return the
 response to the requesting native app.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
 <p id="section-8.2-2">By adopting the same methods used on the web for OAuth, benefits seen
 in the web context, such as the usability of a single sign-on session and
-the security of a separate authentication context are likewise gained
+the security of a separate authentication context, are likewise gained
 in the native app context.  Reusing the same approach also reduces
 the implementation complexity and increases interoperability by
 relying on standards-based web flows that are not specific to a
@@ -5929,13 +5924,13 @@ requirements in this section apply.<a href="#section-9.3-1" class="pilcrow">¶</
           <h4 id="name-client-authentication-of-br">
 <a href="#section-9.3.1" class="section-number selfRef">9.3.1. </a><a href="#name-client-authentication-of-br" class="section-name selfRef">Client Authentication of Browser-Based Applications</a>
           </h4>
-<p id="section-9.3.1-1">Because a browser-based application's source code is delivered to the end user's
+<p id="section-9.3.1-1">Because a browser-based application's source code is delivered to the end-user's
 browser, it cannot contain provisioned secrets. Secrets that are
 statically included as part of an application distributed to multiple users are
 not confidential secrets, as one user may inspect their copy and learn the
 shared secret. For this reason, authorization servers MUST NOT require
 client authentication of browser-based applications using a shared secret,
-as this serves no value beyond client identification which is already
+as this serves no value beyond client identification, which is already
 provided by the <code>client_id</code> request parameter.<a href="#section-9.3.1-1" class="pilcrow">¶</a></p>
 <p id="section-9.3.1-2">Authorization servers that still require a statically included shared
 secret for browser-based applications MUST treat the client as a public
@@ -6083,7 +6078,7 @@ a single resource server all reduce the impact of a stolen token.<a href="#secti
 <p id="section-9.5.3-1">Many of the web's security mechanisms, including the browser's isolation
 of browsing contexts and the CORS restrictions described in
 <a href="#token-endpoint" class="auto internal xref">Section 3.2</a>, rely on origins, defined as the triple of scheme,
-hostname and port. Deploying more than one application in a single origin
+hostname, and port. Deploying more than one application in a single origin
 prevents an application from taking advantage of these restrictions, and
 makes security measures such as CORS harder to configure correctly. It is
 therefore a best practice to deploy no more than one application per
@@ -6109,14 +6104,14 @@ apply.<a href="#section-9.5.4-1" class="pilcrow">¶</a></p>
       <h2 id="name-differences-from-oauth-20">
 <a href="#section-10" class="section-number selfRef">10. </a><a href="#name-differences-from-oauth-20" class="section-name selfRef">Differences from OAuth 2.0</a>
       </h2>
-<p id="section-10-1">This draft consolidates the functionality in OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>,
+<p id="section-10-1">This specification consolidates the functionality in OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>,
 OAuth 2.0 for Native Apps <span>[<a href="#RFC8252" class="cite xref">RFC8252</a>]</span>,
 Proof Key for Code Exchange <span>[<a href="#RFC7636" class="cite xref">RFC7636</a>]</span>,
 OAuth 2.0 for Browser-Based Applications <span>[<a href="#RFC10017" class="cite xref">RFC10017</a>]</span>,
 OAuth Security Best Current Practice <span>[<a href="#RFC9700" class="cite xref">RFC9700</a>]</span>,
 and Bearer Token Usage <span>[<a href="#RFC6750" class="cite xref">RFC6750</a>]</span>.<a href="#section-10-1" class="pilcrow">¶</a></p>
 <p id="section-10-2">Where a later specification updates or obsoletes functionality found in the original
-<span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, that functionality in this draft is updated with the normative
+<span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, that functionality in this specification is updated with the normative
 changes described in that later specification, or removed entirely.<a href="#section-10-2" class="pilcrow">¶</a></p>
 <p id="section-10-3">The following is a non-normative list of changes from OAuth 2.0:<a href="#section-10-3" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -6305,6 +6300,10 @@ work is based upon. No changes to those registries are required by this specific
         <dd>
 <span class="refAuthor">Lodderstedt, T.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Labunets, A.</span>, and <span class="refAuthor">D. Fett</span>, <span class="refTitle">"Best Current Practice for OAuth 2.0 Security"</span>, <span class="seriesInfo">BCP 240</span>, <span class="seriesInfo">RFC 9700</span>, <span class="seriesInfo">DOI 10.17487/RFC9700</span>, <time datetime="2025-01" class="refDate">January 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9700">https://www.rfc-editor.org/rfc/rfc9700</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC10070">[RFC10070]</dt>
+        <dd>
+<span class="refAuthor">Jones, M.B.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Mortimore, C.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants"</span>, <span class="seriesInfo">RFC 10070</span>, <span class="seriesInfo">DOI 10.17487/RFC10070</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10070">https://www.rfc-editor.org/rfc/rfc10070</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="TLS">[TLS]</dt>
         <dd>
 <span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 9846</span>, <span class="seriesInfo">DOI 10.17487/RFC9846</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9846">https://www.rfc-editor.org/rfc/rfc9846</a>&gt;</span>. </dd>
@@ -6357,10 +6356,6 @@ work is based upon. No changes to those registries are required by this specific
 <dt id="I-D.ietf-oauth-client-id-metadata-document">[I-D.ietf-oauth-client-id-metadata-document]</dt>
         <dd>
 <span class="refAuthor">Parecki, A.</span> and <span class="refAuthor">E. Smith</span>, <span class="refTitle">"OAuth Client ID Metadata Document"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-oauth-client-id-metadata-document-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-03">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-03</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.ietf-oauth-rfc7523bis">[I-D.ietf-oauth-rfc7523bis]</dt>
-        <dd>
-<span class="refAuthor">Jones, M. B.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Mortimore, C.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-oauth-rfc7523bis-11</span>, <time datetime="2026-04-28" class="refDate">28 April 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-rfc7523bis-11">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-rfc7523bis-11</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="NIST800-63">[NIST800-63]</dt>
         <dd>
@@ -6469,10 +6464,6 @@ work is based upon. No changes to those registries are required by this specific
 <dt id="RFC10027">[RFC10027]</dt>
         <dd>
 <span class="refAuthor">Kasselman, P.</span>, <span class="refAuthor">Fett, D.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Best Current Practice for Security of Cross-Device Flows"</span>, <span class="seriesInfo">BCP 247</span>, <span class="seriesInfo">RFC 10027</span>, <span class="seriesInfo">DOI 10.17487/RFC10027</span>, <time datetime="2026-08" class="refDate">August 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10027">https://www.rfc-editor.org/rfc/rfc10027</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC10070">[RFC10070]</dt>
-        <dd>
-<span class="refAuthor">Jones, M.B.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Mortimore, C.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants"</span>, <span class="seriesInfo">RFC 10070</span>, <span class="seriesInfo">DOI 10.17487/RFC10070</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10070">https://www.rfc-editor.org/rfc/rfc10070</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="W3C.service-workers">[W3C.service-workers]</dt>
         <dd>
@@ -6871,7 +6862,7 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
           <p id="appendix-D-2.5.1"><span>[<a href="#RFC8414" class="cite xref">RFC8414</a>]</span>: Authorization Server Metadata<a href="#appendix-D-2.5.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-2.5.2.1">
-              <p id="appendix-D-2.5.2.1.1">Authorization Server Metadata (also known as OAuth Discovery) defines an endpoint clients can use to look up the information needed to interact with a particular OAuth server, such as the location of the authorization and token endpoints and the supported grant types.<a href="#appendix-D-2.5.2.1.1" class="pilcrow">¶</a></p>
+              <p id="appendix-D-2.5.2.1.1">Authorization Server Metadata (also known as OAuth Discovery) defines an endpoint clients can use to look up the information needed to interact with a particular authorization server, such as the location of the authorization and token endpoints and the supported grant types.<a href="#appendix-D-2.5.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -6916,7 +6907,7 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
           </ul>
 </li>
         <li class="normal" id="appendix-D-2.11">
-          <p id="appendix-D-2.11.1"><span>[<a href="#RFC9101" class="cite xref">RFC9101</a>]</span>}: JWT-Secured Authorization Request (JAR)<a href="#appendix-D-2.11.1" class="pilcrow">¶</a></p>
+          <p id="appendix-D-2.11.1"><span>[<a href="#RFC9101" class="cite xref">RFC9101</a>]</span>: JWT-Secured Authorization Request (JAR)<a href="#appendix-D-2.11.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-D-2.11.2.1">
               <p id="appendix-D-2.11.2.1.1">This document introduces the ability to send authorization request parameters in a JSON Web Token (JWT), which allows the request to be signed with JSON Web Signature (JWS) and encrypted with JSON Web Encryption (JWE).<a href="#appendix-D-2.11.2.1.1" class="pilcrow">¶</a></p>
@@ -6979,7 +6970,7 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
       <h2 id="name-acknowledgements">
 <a href="#appendix-E" class="section-number selfRef">Appendix E. </a><a href="#name-acknowledgements" class="section-name selfRef">Acknowledgements</a>
       </h2>
-<p id="appendix-E-1">This specification is the work of the OAuth Working Group, and its starting point was based on the contents of the following specifications: OAuth 2.0 Authorization Framework (RFC 6749), OAuth 2.0 for Native Apps (RFC 8252), OAuth Security Best Current Practice, and OAuth 2.0 for Browser-Based Applications. The editors would like to thank everyone involved in the creation of those specifications upon which this is built.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
+<p id="appendix-E-1">This specification is the work of the OAuth Working Group, and its starting point was based on the contents of the following specifications: OAuth 2.0 Authorization Framework (RFC 6749), OAuth 2.0 for Native Apps (RFC 8252), OAuth Security Best Current Practice (RFC 9700), and OAuth 2.0 for Browser-Based Applications (RFC 10017). The editors would like to thank everyone involved in the creation of those specifications upon which this is built.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
 <p id="appendix-E-2">The editors would also like to thank the following individuals for their ideas, feedback, corrections, and wording that helped shape this version of the specification: Andrii Deinega, Bob Hamburg, Brian Campbell, Brian Pontarelli, Brock Allen, Christian Bartz, Daniel Fett, Deng Chao, Emelia Smith, Falko, Filip Skokan, Frederik Krogsdal Jacobsen, George Fletcher, Goutam Adwant, Jeremy Tennant, Johannes Koch, Joseph Heenan, Justin Richer, Karsten Meyer zu Selhausen, Lauritz Holtmann, Max Gerber, Michael Jones, Michael Peck, Nick Watson, Pieter Kasselman, Rifat Jumagulov, Roberto Polli, Shon T. Urbas, Tim Würtele, and Vittorio Bertocci.<a href="#appendix-E-2" class="pilcrow">¶</a></p>
 <p id="appendix-E-3">Discussions around this specification have also occurred at the OAuth Security Workshop in 2021 and 2022. The authors thank the organizers of the workshop (Guido Schmitz, Steinar Noem, and Daniel Fett) for hosting an event that's conducive to collaboration and community input.<a href="#appendix-E-3" class="pilcrow">¶</a></p>
 </section>
@@ -6993,13 +6984,40 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
 <p id="appendix-F-2">-18<a href="#appendix-F-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-F-3.1">
-          <p id="appendix-F-3.1.1">Add reference to RFC 10027 in the context of consent phishing (see https://github.com/oauth-wg/oauth-v2-1/issues/285)<a href="#appendix-F-3.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-3.1.1">Added a reference to RFC 10027 in the context of consent phishing (see https://github.com/oauth-wg/oauth-v2-1/issues/285)<a href="#appendix-F-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-3.2">
           <p id="appendix-F-3.2.1">Restricted access token values to the <code>token68</code> syntax so they can always be used with HTTP authentication schemes<a href="#appendix-F-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-3.3">
           <p id="appendix-F-3.3.1">Updated list of extensions<a href="#appendix-F-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.4">
+          <p id="appendix-F-3.4.1">Added <code>invalid_client</code> as an authorization endpoint error code<a href="#appendix-F-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.5">
+          <p id="appendix-F-3.5.1">Reworded the URL scheme requirement for OAuth protocol URLs to prohibit <code>http</code> except for loopback interface redirect URIs<a href="#appendix-F-3.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.6">
+          <p id="appendix-F-3.6.1">Clarified <code>code_verifier</code> handling in the token request with respect to the PKCE downgrade attack<a href="#appendix-F-3.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.7">
+          <p id="appendix-F-3.7.1">Changed the requirement for authorization servers to determine whether to issue refresh tokens from SHOULD to MUST, matching RFC 9700<a href="#appendix-F-3.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.8">
+          <p id="appendix-F-3.8.1">Cited RFC 7617 for the Basic authentication scheme<a href="#appendix-F-3.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.9">
+          <p id="appendix-F-3.9.1">Fixed the reference for the "OAuth Extensions Error Registry" and removed <code>redirect_uri</code> from the token request example<a href="#appendix-F-3.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.10">
+          <p id="appendix-F-3.10.1">Updated references from the RFC7523bis draft to the published RFC 10070<a href="#appendix-F-3.10.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.11">
+          <p id="appendix-F-3.11.1">Removed the redirect URI from the token request step of the authorization code flow diagram and description<a href="#appendix-F-3.11.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-F-3.12">
+          <p id="appendix-F-3.12.1">Editorial cleanups<a href="#appendix-F-3.12.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="appendix-F-4">-17<a href="#appendix-F-4" class="pilcrow">¶</a></p>
@@ -7326,7 +7344,7 @@ into the octet sequence below (using hexadecimal notation):<a href="#appendix-B-
           <p id="appendix-F-25.1.1">Removed "third party" from abstract<a href="#appendix-F-25.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-25.2">
-          <p id="appendix-F-25.2.1">Added MFA and passwordless as additional motiviations in introduction<a href="#appendix-F-25.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-F-25.2.1">Added MFA and passwordless as additional motivations in introduction<a href="#appendix-F-25.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-F-25.3">
           <p id="appendix-F-25.3.1">Mention PAR as one way redirect URI registration can happen<a href="#appendix-F-25.3.1" class="pilcrow">¶</a></p>

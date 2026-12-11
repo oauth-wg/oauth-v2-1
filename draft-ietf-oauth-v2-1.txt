@@ -19,7 +19,7 @@ Abstract
    The OAuth 2.1 authorization framework enables an application to
    obtain limited access to a protected resource, either on behalf of a
    resource owner by orchestrating an approval interaction between the
-   resource owner and an authorization service, or by allowing the
+   resource owner and an authorization server, or by allowing the
    application to obtain access on its own behalf.  This specification
    replaces and obsoletes the OAuth 2.0 Authorization Framework
    described in RFC 6749 and the Bearer Token Usage in RFC 6750.
@@ -578,13 +578,12 @@ Table of Contents
 
    The client credentials or other forms of client authentication (e.g.,
    a private key used to sign a JWT, as described in [RFC7523] and its
-   update [I-D.ietf-oauth-rfc7523bis]) can be used as an authorization
-   grant when the authorization scope is limited to the protected
-   resources under the control of the client, or to protected resources
-   previously arranged with the authorization server.  Client
-   credentials are used when the client is requesting access to
-   protected resources based on an authorization previously arranged
-   with the authorization server.
+   update [RFC10070]) can be used as an authorization grant when the
+   authorization scope is limited to the protected resources under the
+   control of the client, or to protected resources previously arranged
+   with the authorization server.  Client credentials are used when the
+   client is requesting access to protected resources based on an
+   authorization previously arranged with the authorization server.
 
 1.4.  Access Token
 
@@ -767,13 +766,12 @@ Table of Contents
    eavesdropping, which enables replay (e.g., see Section 2.4.1,
    Section 7.5.1, Section 3.2, and Section 1.4.2).
 
-   All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST
-   NOT use the http scheme except for native clients that use loopback
-   interface redirection except for loopback interface redirect URIs and
-   private-use URI scheme redirect URIs of native apps as described in
-   Section 8.4.3.  When using https, TLS certificates MUST be checked
-   according to Section 4.3.4 of [HTTP].  At the time of this writing,
-   TLS version 1.3 [TLS] is the most recent version.
+   OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST NOT
+   use the http scheme, except for loopback interface redirect URIs of
+   native apps as described in Section 8.4.2.  When using https, TLS
+   certificates MUST be checked according to Section 4.3.4 of [HTTP].
+   At the time of this writing, TLS version 1.3 [TLS] is the most recent
+   version.
 
    Implementations MAY also support additional transport-layer security
    mechanisms that meet their security requirements.
@@ -1170,16 +1168,16 @@ Table of Contents
    It is RECOMMENDED to use asymmetric (public-key-based) methods for
    client authentication, such as mTLS [RFC8705] or signed JWTs
    ("Private Key JWT") in accordance with [RFC7521], [RFC7523], and
-   their update [I-D.ietf-oauth-rfc7523bis] (defined in [OpenID.Connect]
-   as the client authentication method private_key_jwt).  When such
-   methods for client authentication are used, authorization servers do
-   not need to store sensitive symmetric keys, which makes these methods
-   more robust against a number of attacks and enables clients to manage
-   their own keys and key rotation.
+   their update [RFC10070] (defined in [OpenID.Connect] as the client
+   authentication method private_key_jwt).  When such methods for client
+   authentication are used, authorization servers do not need to store
+   sensitive symmetric keys, which makes these methods more robust
+   against a number of attacks and enables clients to manage their own
+   keys and key rotation.
 
    When using JWT-based client authentication, clients and authorization
    servers MUST follow the updated guidance around aud values in
-   [I-D.ietf-oauth-rfc7523bis].
+   [RFC10070].
 
    When client authentication is not possible, the authorization server
    SHOULD employ other means to validate the client's identity -- for
@@ -1280,8 +1278,8 @@ Table of Contents
    authentication scheme.
 
    Some additional authentication methods such as mTLS [RFC8705] and
-   Private Key JWT ([RFC7523], [I-D.ietf-oauth-rfc7523bis]) are defined
-   in the "OAuth Token Endpoint Authentication Methods
+   Private Key JWT ([RFC7523], [RFC10070]) are defined in the "OAuth
+   Token Endpoint Authentication Methods
    (https://www.iana.org/assignments/oauth-parameters/oauth-
    parameters.xhtml#token-endpoint-auth-method)" registry, and may be
    useful as generic client authentication methods beyond the specific
@@ -1589,8 +1587,7 @@ Table of Contents
          authentication scheme have no corresponding challenge in the
          WWW-Authenticate header field.
 
-      "invalid_grant":  The provided authorization grant (e.g.,
-         authorization code, resource owner credentials) or refresh
+      "invalid_grant":  The provided authorization grant or refresh
          token is invalid, expired, revoked, does not match the redirect
          URI used in the authorization request, or was issued to another
          client.
@@ -1683,7 +1680,7 @@ Table of Contents
       ^    v                                         |      |
     +---------+                                      |      |
     |         |>---(4)-- Authorization Code ---------'      |
-    |  Client |          & Redirect URI                     |
+    |  Client |          & Code Verifier                    |
     |         |                                             |
     |         |<---(5)----- Access Token -------------------'
     +---------+       (w/ Optional Refresh Token)
@@ -1713,15 +1710,12 @@ Table of Contents
    server's token endpoint by including the authorization code received
    in the previous step, and including its code verifier.  When making
    the request, the client authenticates with the authorization server
-   if it can.  The client includes the redirect URI used to obtain the
-   authorization code for verification.
+   if it can.
 
    (5) The authorization server authenticates the client when possible,
-   validates the authorization code, validates the code verifier, and
-   ensures that the redirect URI received matches the URI used to
-   redirect the user agent to the client in step (3).  If valid, the
-   authorization server responds with an access token and, optionally, a
-   refresh token.
+   validates the authorization code, and validates the code verifier.
+   If valid, the authorization server responds with an access token and,
+   optionally, a refresh token.
 
 4.1.1.  Authorization Request
 
@@ -2110,7 +2104,7 @@ Table of Contents
       calculating the code challenge from the received code_verifier and
       comparing it with the previously associated code_challenge, after
       first transforming it according to the code_challenge_method
-      method specified by the client
+      method specified by the client.
 
    See Section 10.2 for details on backward compatibility with OAuth 2.0
    clients regarding the redirect_uri parameter in the token request.
@@ -3069,9 +3063,9 @@ Table of Contents
    verifier is transmitted in plaintext in the authorization request.
 
    Historical arguments for supporting the plain method (devices lacking
-   cryptographic hashing capabilities) are obsoleted by OAuth 2.1's
-   requirement for TLS 1.2+, which mandates SHA-256 support for
-   certificate validation.  Any device capable of implementing OAuth 2.1
+   cryptographic hashing capabilities) no longer apply: OAuth 2.1
+   requires TLS (Section 1.5), and current versions of TLS require
+   SHA-256 support.  Any device capable of implementing OAuth 2.1
    necessarily supports SHA-256.
 
    Authorization servers that support the plain code challenge method
@@ -3340,8 +3334,8 @@ Table of Contents
 
    The authorization server and client MUST treat parameters received as
    potentially malicious external input and apply appropriate
-   protections, in particular, the access token, and values of the the
-   state and redirect_uri parameters.
+   protections, in particular, the access token, and values of the state
+   and redirect_uri parameters.
 
 7.13.  Open Redirection
 
@@ -3505,9 +3499,8 @@ Table of Contents
    Furthermore, an attacker might be able to circumvent the protection
    offered by this defense by registering a new client with the "honest"
    AS using the redirect URI that the client assigned to the attacker's
-   AS.  The attacker could then run the attack as described above,
-   replacing the client ID with the client ID of their newly created
-   client.
+   AS.  The attacker could then replace the client ID in a request with
+   the client ID of their newly created client.
 
    This defense SHOULD therefore only be used if other options are not
    available.
@@ -3610,7 +3603,7 @@ Table of Contents
 
    By adopting the same methods used on the web for OAuth, benefits seen
    in the web context, such as the usability of a single sign-on session
-   and the security of a separate authentication context are likewise
+   and the security of a separate authentication context, are likewise
    gained in the native app context.  Reusing the same approach also
    reduces the implementation complexity and increases interoperability
    by relying on standards-based web flows that are not specific to a
@@ -3969,13 +3962,13 @@ Table of Contents
 9.3.1.  Client Authentication of Browser-Based Applications
 
    Because a browser-based application's source code is delivered to the
-   end user's browser, it cannot contain provisioned secrets.  Secrets
+   end-user's browser, it cannot contain provisioned secrets.  Secrets
    that are statically included as part of an application distributed to
    multiple users are not confidential secrets, as one user may inspect
    their copy and learn the shared secret.  For this reason,
    authorization servers MUST NOT require client authentication of
    browser-based applications using a shared secret, as this serves no
-   value beyond client identification which is already provided by the
+   value beyond client identification, which is already provided by the
    client_id request parameter.
 
    Authorization servers that still require a statically included shared
@@ -4098,7 +4091,7 @@ Table of Contents
    Many of the web's security mechanisms, including the browser's
    isolation of browsing contexts and the CORS restrictions described in
    Section 3.2, rely on origins, defined as the triple of scheme,
-   hostname and port.  Deploying more than one application in a single
+   hostname, and port.  Deploying more than one application in a single
    origin prevents an application from taking advantage of these
    restrictions, and makes security measures such as CORS harder to
    configure correctly.  It is therefore a best practice to deploy no
@@ -4112,15 +4105,15 @@ Table of Contents
 
 10.  Differences from OAuth 2.0
 
-   This draft consolidates the functionality in OAuth 2.0 [RFC6749],
-   OAuth 2.0 for Native Apps [RFC8252], Proof Key for Code Exchange
-   [RFC7636], OAuth 2.0 for Browser-Based Applications [RFC10017], OAuth
-   Security Best Current Practice [RFC9700], and Bearer Token Usage
-   [RFC6750].
+   This specification consolidates the functionality in OAuth 2.0
+   [RFC6749], OAuth 2.0 for Native Apps [RFC8252], Proof Key for Code
+   Exchange [RFC7636], OAuth 2.0 for Browser-Based Applications
+   [RFC10017], OAuth Security Best Current Practice [RFC9700], and
+   Bearer Token Usage [RFC6750].
 
    Where a later specification updates or obsoletes functionality found
-   in the original [RFC6749], that functionality in this draft is
-   updated with the normative changes described in that later
+   in the original [RFC6749], that functionality in this specification
+   is updated with the normative changes described in that later
    specification, or removed entirely.
 
    The following is a non-normative list of changes from OAuth 2.0:
@@ -4332,6 +4325,12 @@ Table of Contents
               RFC 9700, DOI 10.17487/RFC9700, January 2025,
               <https://www.rfc-editor.org/rfc/rfc9700>.
 
+   [RFC10070] Jones, M.B., Campbell, B., Mortimore, C., and F. Skokan,
+              "Updates to OAuth 2.0 JSON Web Token (JWT) Client
+              Authentication and Assertion-Based Authorization Grants",
+              RFC 10070, DOI 10.17487/RFC10070, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10070>.
+
    [TLS]      Rescorla, E., "The Transport Layer Security (TLS) Protocol
               Version 1.3", RFC 9846, DOI 10.17487/RFC9846, July 2026,
               <https://www.rfc-editor.org/rfc/rfc9846>.
@@ -4388,15 +4387,6 @@ Table of Contents
               oauth-client-id-metadata-document-03, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-oauth-
               client-id-metadata-document-03>.
-
-   [I-D.ietf-oauth-rfc7523bis]
-              Jones, M. B., Campbell, B., Mortimore, C., and F. Skokan,
-              "Updates to OAuth 2.0 JSON Web Token (JWT) Client
-              Authentication and Assertion-Based Authorization Grants",
-              Work in Progress, Internet-Draft, draft-ietf-oauth-
-              rfc7523bis-11, 28 April 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-oauth-
-              rfc7523bis-11>.
 
    [NIST800-63]
               Burr, W., Dodson, D., Newton, E., Perlner, R., Polk, T.,
@@ -4534,12 +4524,6 @@ Table of Contents
               Practice for Security of Cross-Device Flows", BCP 247,
               RFC 10027, DOI 10.17487/RFC10027, August 2026,
               <https://www.rfc-editor.org/rfc/rfc10027>.
-
-   [RFC10070] Jones, M.B., Campbell, B., Mortimore, C., and F. Skokan,
-              "Updates to OAuth 2.0 JSON Web Token (JWT) Client
-              Authentication and Assertion-Based Authorization Grants",
-              RFC 10070, DOI 10.17487/RFC10070, November 2026,
-              <https://www.rfc-editor.org/rfc/rfc10070>.
 
    [W3C.service-workers]
               "Service Workers", W3C CR service-workers, W3C service-
@@ -4795,9 +4779,9 @@ Appendix D.  Extensions
 
       -  Authorization Server Metadata (also known as OAuth Discovery)
          defines an endpoint clients can use to look up the information
-         needed to interact with a particular OAuth server, such as the
-         location of the authorization and token endpoints and the
-         supported grant types.
+         needed to interact with a particular authorization server, such
+         as the location of the authorization and token endpoints and
+         the supported grant types.
 
    *  [RFC8628]: OAuth 2.0 Device Authorization Grant
 
@@ -4833,7 +4817,7 @@ Appendix D.  Extensions
       -  This specification defines a profile for issuing OAuth access
          tokens in JSON Web Token (JWT) format.
 
-   *  [RFC9101]}: JWT-Secured Authorization Request (JAR)
+   *  [RFC9101]: JWT-Secured Authorization Request (JAR)
 
       -  This document introduces the ability to send authorization
          request parameters in a JSON Web Token (JWT), which allows the
@@ -4888,10 +4872,10 @@ Appendix E.  Acknowledgements
    This specification is the work of the OAuth Working Group, and its
    starting point was based on the contents of the following
    specifications: OAuth 2.0 Authorization Framework (RFC 6749), OAuth
-   2.0 for Native Apps (RFC 8252), OAuth Security Best Current Practice,
-   and OAuth 2.0 for Browser-Based Applications.  The editors would like
-   to thank everyone involved in the creation of those specifications
-   upon which this is built.
+   2.0 for Native Apps (RFC 8252), OAuth Security Best Current Practice
+   (RFC 9700), and OAuth 2.0 for Browser-Based Applications (RFC 10017).
+   The editors would like to thank everyone involved in the creation of
+   those specifications upon which this is built.
 
    The editors would also like to thank the following individuals for
    their ideas, feedback, corrections, and wording that helped shape
@@ -4916,13 +4900,38 @@ Appendix F.  Document History
 
    -18
 
-   *  Add reference to RFC 10027 in the context of consent phishing (see
-      https://github.com/oauth-wg/oauth-v2-1/issues/285)
+   *  Added a reference to RFC 10027 in the context of consent phishing
+      (see https://github.com/oauth-wg/oauth-v2-1/issues/285)
 
    *  Restricted access token values to the token68 syntax so they can
       always be used with HTTP authentication schemes
 
    *  Updated list of extensions
+
+   *  Added invalid_client as an authorization endpoint error code
+
+   *  Reworded the URL scheme requirement for OAuth protocol URLs to
+      prohibit http except for loopback interface redirect URIs
+
+   *  Clarified code_verifier handling in the token request with respect
+      to the PKCE downgrade attack
+
+   *  Changed the requirement for authorization servers to determine
+      whether to issue refresh tokens from SHOULD to MUST, matching RFC
+      9700
+
+   *  Cited RFC 7617 for the Basic authentication scheme
+
+   *  Fixed the reference for the "OAuth Extensions Error Registry" and
+      removed redirect_uri from the token request example
+
+   *  Updated references from the RFC7523bis draft to the published RFC
+      10070
+
+   *  Removed the redirect URI from the token request step of the
+      authorization code flow diagram and description
+
+   *  Editorial cleanups
 
    -17
 
@@ -5195,7 +5204,7 @@ Appendix F.  Document History
 
    *  Removed "third party" from abstract
 
-   *  Added MFA and passwordless as additional motiviations in
+   *  Added MFA and passwordless as additional motivations in
       introduction
 
    *  Mention PAR as one way redirect URI registration can happen
