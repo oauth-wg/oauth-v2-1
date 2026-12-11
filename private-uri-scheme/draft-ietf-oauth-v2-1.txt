@@ -768,7 +768,8 @@ Table of Contents
    Section 7.5.1, Section 3.2, and Section 1.4.2).
 
    All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST
-   use the https scheme except for loopback interface redirect URIs and
+   NOT use the http scheme except for native clients that use loopback
+   interface redirection except for loopback interface redirect URIs and
    private-use URI scheme redirect URIs of native apps as described in
    Section 8.4.3.  When using https, TLS certificates MUST be checked
    according to Section 4.3.4 of [HTTP].  At the time of this writing,

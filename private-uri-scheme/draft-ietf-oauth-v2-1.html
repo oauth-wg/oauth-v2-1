@@ -2287,7 +2287,7 @@ to protect the exchange of cleartext credentials and tokens
 either in the content or in header fields
 from eavesdropping, which enables replay
 (e.g., see <a href="#client-secret" class="auto internal xref">Section 2.4.1</a>, <a href="#authorization_codes" class="auto internal xref">Section 7.5.1</a>, <a href="#token-endpoint" class="auto internal xref">Section 3.2</a>, and <a href="#bearer-tokens" class="auto internal xref">Section 1.4.2</a>).<a href="#section-1.5-1" class="pilcrow">¶</a></p>
-<p id="section-1.5-2">All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST use the <code>https</code> scheme
+<p id="section-1.5-2">All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST NOT use the http scheme except for native clients that use loopback interface redirection
 except for loopback interface redirect URIs
 and private-use URI scheme redirect URIs of native apps as described in <a href="#private-use-uri-scheme" class="auto internal xref">Section 8.4.3</a>.
 When using <code>https</code>, TLS certificates MUST be checked
