@@ -16,16 +16,16 @@ pi:
   symrefs: yes
 
 author:
-  - ins: D. Hardt
-    organization: Hellō
-    name: Dick Hardt
-    email: dick.hardt@gmail.com
   - ins: A. Parecki
     role: editor
     name: Aaron Parecki
     email: aaron@parecki.com
     organization: Okta
     uri: https://aaronparecki.com
+  - ins: D. Hardt
+    organization: Hellō
+    name: Dick Hardt
+    email: dick.hardt@gmail.com
   - ins: T. Lodderstedt
     name: Torsten Lodderstedt
     email: torsten@lodderstedt.net
