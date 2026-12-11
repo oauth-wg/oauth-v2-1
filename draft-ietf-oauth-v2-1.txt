@@ -2,10 +2,10 @@
 
 
 
-OAuth Working Group                                             D. Hardt
-Internet-Draft                                                     Hellō
-Obsoletes: 6749, 6750 (if approved)                      A. Parecki, Ed.
-Intended status: Standards Track                                    Okta
+OAuth Working Group                                      A. Parecki, Ed.
+Internet-Draft                                                      Okta
+Obsoletes: 6749, 6750 (if approved)                             D. Hardt
+Intended status: Standards Track                                   Hellō
 Expires: 14 June 2027                                     T. Lodderstedt
                                                                   SPRIND
                                                         11 December 2026
@@ -5272,15 +5272,15 @@ Appendix F.  Document History
 
 Authors' Addresses
 
-   Dick Hardt
-   Hellō
-   Email: dick.hardt@gmail.com
-
-
    Aaron Parecki (editor)
    Okta
    Email: aaron@parecki.com
    URI:   https://aaronparecki.com
+
+
+   Dick Hardt
+   Hellō
+   Email: dick.hardt@gmail.com
 
 
    Torsten Lodderstedt
