@@ -6,9 +6,9 @@ OAuth Working Group                                             D. Hardt
 Internet-Draft                                                     Hellō
 Obsoletes: 6749, 6750 (if approved)                      A. Parecki, Ed.
 Intended status: Standards Track                                    Okta
-Expires: 6 June 2027                                      T. Lodderstedt
+Expires: 14 June 2027                                     T. Lodderstedt
                                                                   SPRIND
-                                                         3 December 2026
+                                                        11 December 2026
 
 
                  The OAuth 2.1 Authorization Framework
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -768,12 +768,11 @@ Table of Contents
    Section 7.5.1, Section 3.2, and Section 1.4.2).
 
    All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST
-   use the https scheme except for loopback interface redirect URIs
-   which MAY use the http scheme, and private-use URI scheme redirect
-   URIs of native apps as described in Section 8.4.3.  When using https,
-   TLS certificates MUST be checked according to Section 4.3.4 of
-   [HTTP].  At the time of this writing, TLS version 1.3 [TLS] is the
-   most recent version.
+   use the https scheme except for loopback interface redirect URIs and
+   private-use URI scheme redirect URIs of native apps as described in
+   Section 8.4.3.  When using https, TLS certificates MUST be checked
+   according to Section 4.3.4 of [HTTP].  At the time of this writing,
+   TLS version 1.3 [TLS] is the most recent version.
 
    Implementations MAY also support additional transport-layer security
    mechanisms that meet their security requirements.
