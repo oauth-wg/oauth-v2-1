@@ -16,16 +16,16 @@ pi:
   symrefs: yes
 
 author:
-  - ins: D. Hardt
-    organization: Hellō
-    name: Dick Hardt
-    email: dick.hardt@gmail.com
   - ins: A. Parecki
     role: editor
     name: Aaron Parecki
     email: aaron@parecki.com
     organization: Okta
     uri: https://aaronparecki.com
+  - ins: D. Hardt
+    organization: Hellō
+    name: Dick Hardt
+    email: dick.hardt@gmail.com
   - ins: T. Lodderstedt
     name: Torsten Lodderstedt
     email: torsten@lodderstedt.net
@@ -89,17 +89,22 @@ informative:
   RFC7662:
   RFC8414:
   RFC8628:
+  RFC8693:
   RFC8705:
   RFC8707:
   RFC9068:
+  RFC9101:
   RFC9112:
     display: HTTP/1.1
   RFC9126:
+  RFC9278:
   RFC9396:
   RFC9449:
   RFC9470:
+  RFC9728:
   RFC10017:
   RFC10027:
+  RFC10070:
   I-D.bradley-oauth-jwt-encoded-state:
   I-D.ietf-oauth-rfc7523bis:
   I-D.ietf-oauth-attestation-based-client-auth:
@@ -552,6 +557,15 @@ token value. The authorization server is not required to use a
 consistent access token encoding or format other than what is
 expected by the resource server.
 
+The access token string MUST conform to the `token68` syntax defined in
+{{Section 11.2 of HTTP}}, so that it can be carried in an HTTP
+authentication scheme such as `Bearer` ({{authorization-request-header-field}})
+or `DPoP` ({{RFC9449}}). This syntax restricts the characters used in
+the token but does not require any particular encoding; it accommodates
+encodings such as base64, base64url, base32, and base16 (hex). For
+example, a JWT {{RFC7519}}, such as one following {{RFC9068}}, conforms
+to this syntax.
+
 The access granted by the resource owner to the client is represented by
 the access token created by the authorization server. Access tokens are
 short-lived to limit the impact of a leaked access token. The expiration
@@ -738,7 +752,9 @@ undefined (e.g., client registration, authorization server capabilities,
 endpoint discovery).  Some of these behaviors are defined in optional
 extensions that implementations can choose to use, such as:
 
-* {{RFC8414}}: Authorization Server Metadata, defining an endpoint clients can use to look up the information needed to interact with a particular OAuth server
+* {{RFC8414}}: Authorization Server Metadata, defining an endpoint clients can use to look up the information needed to interact with a particular authorization server
+* {{RFC9278}}: Protected Resource Metadata, defining an endpoint clients can use to look up information needed to interact with a particular resource server
+* {{I-D.ietf-oauth-client-id-metadata-document}}: Client ID Metadata Document, defining an endpoint clients can use to identify themselves to an authorization server without prior registration
 * {{RFC7591}}: Dynamic Client Registration, providing a mechanism for programmatically registering clients with an authorization server
 * {{RFC7592}}: Dynamic Client Management, providing a mechanism for updating dynamically registered client information
 * {{RFC7662}}: Token Introspection, defining a mechanism for resource servers to obtain information about access tokens
@@ -1365,7 +1381,6 @@ Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code\
 &code=SplxlOBeZQQYbYS6WxSbIA\
-&redirect_uri=https%3A%2F%2Fclient%2Eexample%2Ecom%2Fcb\
 &code_verifier=\
 3641a2d12d66101249cdf7a79c000c1f8c05d2aafcf14bf146497bed
 ~~~
@@ -1396,7 +1411,8 @@ using the `application/json` media type as defined by {{RFC8259}},
 with the following parameters and a 200 (OK) status code:
 
 "access_token":
-:    REQUIRED.  The access token issued by the authorization server.
+:    REQUIRED.  The access token issued by the authorization server,
+     conforming to the syntax described in {{access-tokens}}.
 
 "token_type":
 :    REQUIRED.  The type of the access token issued as described in
@@ -1908,6 +1924,12 @@ by {{query-string-serialization}}:
      "unauthorized_client":
      :     The client is not authorized to request an authorization
            code using this method.
+
+     "invalid_client":
+     :     The authorization server is unable to process requests
+           from the client identified in the request due to some
+           reason other than an invalid redirect URI. (An invalid
+           redirect URI would be rejected earlier as described above.)
 
      "access_denied":
      :     The resource owner or authorization server denied the
@@ -2536,8 +2558,8 @@ the "OAuth Access Token Types" registry (following the procedures in
 
 ### Registered Access Token Types
 
-{{RFC6750}} establishes a common registry, the "OAuth Extensions Error
-Registry" ({{Section 11.4 of RFC6749}}), for error values to be shared among OAuth token authentication schemes.
+{{Section 11.4 of RFC6749}} establishes a common registry, the "OAuth Extensions Error
+Registry", for error values to be shared among OAuth token authentication schemes.
 
 New authentication schemes designed primarily for OAuth token
 authentication SHOULD define a mechanism for providing an error
@@ -4045,6 +4067,9 @@ The following is a non-normative list of changes from OAuth 2.0:
   as per {{Section 4.1.3 of RFC9700}}
 * The Implicit grant (`response_type=token`) is omitted from this specification
   as per {{Section 2.1.2 of RFC9700}}
+* Access token values are restricted to the `token68` syntax, rather than
+  any visible ASCII character, so that they can always be used with
+  HTTP authentication schemes such as `Bearer` and `DPoP`
 * The Resource Owner Password Credentials grant is omitted from this specification
   as per {{Section 2.4 of RFC9700}}
 * Bearer token usage omits the use of bearer tokens in the query string of URIs
@@ -4117,6 +4142,8 @@ Some of the definitions that follow use these common definitions:
     VSCHAR     = %x20-7E
     NQCHAR     = %x21 / %x23-5B / %x5D-7E
     NQSCHAR    = %x20-21 / %x23-5B / %x5D-7E
+    token68    = 1*( ALPHA / DIGIT /
+                     "-" / "." / "_" / "~" / "+" / "/" ) *"="
 
 
 ## "client_id" Syntax
@@ -4197,9 +4224,9 @@ The `code` element is defined in {{code-token-extension}}:
 
 ## "access_token" Syntax
 
-The `access_token` element is defined in {{token-response}}:
+The `access_token` element is defined in {{token-response}} and {{access-tokens}}:
 
-     access-token = 1*VSCHAR
+     access-token = token68
 
 ## "token_type" Syntax
 
@@ -4298,6 +4325,9 @@ The following is a list of extensions that are well established at the time of p
 * {{RFC7009}}: Token Revocation
   * The Token Revocation extension defines a mechanism for clients to indicate to the authorization server that an access token is no longer needed.
 
+* {{RFC7523}}: JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants
+  * This specification defines the use of a JSON Web Token (JWT) Bearer Token as a means for requesting an OAuth 2.0 access token as well as for client authentication.
+
 * {{RFC7591}}: Dynamic Client Registration
   * Dynamic Client Registration provides a mechanism for programmatically registering clients with an authorization server.
 
@@ -4310,6 +4340,9 @@ The following is a list of extensions that are well established at the time of p
 * {{RFC8628}}: OAuth 2.0 Device Authorization Grant
   * The Device Authorization Grant (formerly known as the Device Flow) is an extension that enables devices with no browser or limited input capability to obtain an access token. This is commonly used by smart TV apps or devices such as hardware video encoders that can stream video to a streaming video service. Security considerations for this and other cross-device flows are described in {{RFC10027}}.
 
+* {{RFC8693}}: OAuth 2.0 Token Exchange
+  * This specification defines a token endpoint extension to obtain tokens from an authorization server given tokens of a different type.
+
 * {{RFC8705}}: Mutual TLS
   * Mutual TLS describes a mechanism of binding tokens to the clients to which they were issued, as well as a client authentication mechanism, via TLS certificate authentication.
 
@@ -4319,11 +4352,11 @@ The following is a list of extensions that are well established at the time of p
 * {{RFC9068}}: JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens
   * This specification defines a profile for issuing OAuth access tokens in JSON Web Token (JWT) format.
 
+* {{RFC9101}}}: JWT-Secured Authorization Request (JAR)
+  * This document introduces the ability to send authorization request parameters in a JSON Web Token (JWT), which allows the request to be signed with JSON Web Signature (JWS) and encrypted with JSON Web Encryption (JWE).
+
 * {{RFC9126}}: Pushed Authorization Requests
   * The Pushed Authorization Requests extension describes a technique of initiating an OAuth flow from the back channel, providing better security and more flexibility for building complex authorization requests.
-
-* {{RFC9207}}: Authorization Server Issuer Identification
-  * The `iss` parameter in the authorization response indicates the identity of the authorization server to prevent mix-up attacks in the client.
 
 * {{RFC9396}}: Rich Authorization Requests
   * Rich Authorization Requests specifies a new parameter `authorization_details` that is used to carry fine-grained authorization data in the OAuth authorization request.
@@ -4334,13 +4367,18 @@ The following is a list of extensions that are well established at the time of p
 * {{RFC9470}}: Step-Up Authentication Challenge Protocol
   * Step-Up Auth describes a mechanism that resource servers can use to signal to a client that the authentication event associated with the access token of the current request does not meet its authentication requirements.
 
+* {{RFC9728}}: Protected Resource Metadata
+  * Protected Resource Metadata defines a metadata format that an OAuth 2.0 client or authorization server can use to obtain the information needed to interact with an OAuth 2.0 protected resource.
+
+* {{RFC10070}}: Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants
+  * This document updates RFCs 7521, 7522, 7523, and 9126 with respect to the treatment of audience values in OAuth 2.0 Client Assertion Authentication and Assertion-based Authorization Grants to address a security vulnerability identified in the previous requirements for those audience values in multiple OAuth 2.0 specifications.
 
 
 # Acknowledgements
 
 This specification is the work of the OAuth Working Group, and its starting point was based on the contents of the following specifications: OAuth 2.0 Authorization Framework (RFC 6749), OAuth 2.0 for Native Apps (RFC 8252), OAuth Security Best Current Practice, and OAuth 2.0 for Browser-Based Applications. The editors would like to thank everyone involved in the creation of those specifications upon which this is built.
 
-The editors would also like to thank the following individuals for their ideas, feedback, corrections, and wording that helped shape this version of the specification: Andrii Deinega, Bob Hamburg, Brian Campbell, Brian Pontarelli, Brock Allen, Christian Bartz, Daniel Fett, Deng Chao, Emelia Smith, Falko, Filip Skokan, Frederik Krogsdal Jacobsen, George Fletcher, Goutam Adwant, Jeremy Tennant, Johannes Koch, Joseph Heenan, Justin Richer, Karsten Meyer zu Selhausen, Lauritz Holtmann, Max Gerber, Michael Jones, Michael Peck, Nick Watson, Pieter Kasselman, Roberto Polli, Shon T. Urbas, Tim Würtele, and Vittorio Bertocci.
+The editors would also like to thank the following individuals for their ideas, feedback, corrections, and wording that helped shape this version of the specification: Andrii Deinega, Bob Hamburg, Brian Campbell, Brian Pontarelli, Brock Allen, Christian Bartz, Daniel Fett, Deng Chao, Emelia Smith, Falko, Filip Skokan, Frederik Krogsdal Jacobsen, George Fletcher, Goutam Adwant, Jeremy Tennant, Johannes Koch, Joseph Heenan, Justin Richer, Karsten Meyer zu Selhausen, Lauritz Holtmann, Max Gerber, Michael Jones, Michael Peck, Nick Watson, Pieter Kasselman, Rifat Jumagulov, Roberto Polli, Shon T. Urbas, Tim Würtele, and Vittorio Bertocci.
 
 Discussions around this specification have also occurred at the OAuth Security Workshop in 2021 and 2022. The authors thank the organizers of the workshop (Guido Schmitz, Steinar Noem, and Daniel Fett) for hosting an event that's conducive to collaboration and community input.
 
@@ -4351,6 +4389,8 @@ Discussions around this specification have also occurred at the OAuth Security W
 -18
 
 * Add reference to RFC 10027 in the context of consent phishing (see https://github.com/oauth-wg/oauth-v2-1/issues/285)
+* Restricted access token values to the `token68` syntax so they can always be used with HTTP authentication schemes
+* Updated list of extensions
 
 -17
 
