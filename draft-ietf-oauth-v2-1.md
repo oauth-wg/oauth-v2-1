@@ -180,7 +180,7 @@ informative:
 The OAuth 2.1 authorization framework enables an
 application to obtain limited access to a protected resource, either on
 behalf of a resource owner by orchestrating an approval interaction
-between the resource owner and an authorization service, or by allowing the
+between the resource owner and an authorization server, or by allowing the
 application to obtain access on its own behalf.  This
 specification replaces and obsoletes the OAuth 2.0 Authorization
 Framework described in RFC 6749 and the Bearer Token Usage in RFC 6750.
@@ -3425,9 +3425,8 @@ the client registration, it is harder to deploy automatically.
 
 Furthermore, an attacker might be able to circumvent the protection offered by
 this defense by registering a new client with the "honest" AS using the redirect
-URI that the client assigned to the attacker's AS. The attacker could then run
-the attack as described above, replacing the
-client ID with the client ID of their newly created client.
+URI that the client assigned to the attacker's AS. The attacker could then
+replace the client ID in a request with the client ID of their newly created client.
 
 This defense SHOULD therefore only be used if other options are not available.
 
