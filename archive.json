@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T00:13:09.119546+00:00",
+  "timestamp": "2026-12-13T00:15:32.956533+00:00",
   "repo": "oauth-wg/oauth-v2-1",
   "labels": [
     {
@@ -6226,7 +6226,7 @@
       "id": "I_kwDODkfq5s8AAAABaJwFBQ",
       "title": "Consider replacing \"apps\" with \"applications\" throughout",
       "url": "https://github.com/oauth-wg/oauth-v2-1/issues/265",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "aaronpk",
       "authorAssociation": "MEMBER",
       "assignees": [],
@@ -6236,16 +6236,24 @@
       ],
       "body": "RFC8252 \"OAuth 2.0 for Native Apps\" uses \"apps\" instead of \"appliations\" in most places, despite RFC6749 never using the term \"apps\". Some of the \"apps\" language was also brought in in the merge of RFC10017, although RFC10017 itself uses \"applications\".\n\nSo the question is whether we should change the \"apps\" language that was brought in from the Native Apps BCP.",
       "createdAt": "2026-10-26T23:31:19Z",
-      "updatedAt": "2026-10-30T23:44:45Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-11T14:38:24Z",
+      "closedAt": "2026-12-11T14:38:24Z",
+      "comments": [
+        {
+          "author": "aaronpk",
+          "authorAssociation": "MEMBER",
+          "body": "Not seeing strong feelings to change it, and \"native app\" is an industry term, so expanding to \"native application\" doesn't actually make it clearer.",
+          "createdAt": "2026-12-11T14:38:24Z",
+          "updatedAt": "2026-12-11T14:38:24Z"
+        }
+      ]
     },
     {
       "number": 266,
       "id": "I_kwDODkfq5s8AAAABatmNow",
       "title": "Define invalid_client for Authorization Error Response",
       "url": "https://github.com/oauth-wg/oauth-v2-1/issues/266",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "ThisIsMissEm",
       "authorAssociation": "NONE",
       "assignees": [],
@@ -6254,8 +6262,8 @@
       ],
       "body": "Currently the IANA registry contents has `invalid_client` as applicable to both token endpoint and authorization endpoint, and cites [RFC 6749](https://www.iana.org/go/rfc6749), however, that RFC does not define `invalid_client` for the Authorization Error Response, meaning the registry is currently incorrect.\n\nAdding `invalid_client` enables supporting CIMD where a client ID is valid, the redirect URI is valid but none of the `token_endpoint_auth_methods_supported` values are supported by the authorization server, currently we'd otherwise need to return `invalid_request`",
       "createdAt": "2026-10-28T21:14:40Z",
-      "updatedAt": "2026-12-02T10:24:02Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-11T15:46:31Z",
+      "closedAt": "2026-12-11T15:46:31Z",
       "comments": [
         {
           "author": "jricher",
@@ -6304,15 +6312,15 @@
       "id": "I_kwDODkfq5s8AAAABbceNEw",
       "title": "\u00a74.1.3 does not account for the PKCE exemption in \u00a77.5.1.1",
       "url": "https://github.com/oauth-wg/oauth-v2-1/issues/278",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rifmj",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "These comments concern draft-ietf-oauth-v2-1-17.\n\nSection 4.1.1 marks code_challenge as \"REQUIRED unless the specific requirements of Section 7.5.1 are met\", and\nSection 7.5.1.1 lets a confidential client skip it when, in the specific deployment and request, there is\n\"reasonable assurance by the authorization server that the client implements the OpenID Connect nonce mechanism\nproperly\".\n\nThe last bullet of Section 4.1.3 says the authorization server MUST:\n\n> reject the token request if there was no code_challenge in the authorization request associated with the\n> authorization code in the token request.\n\nRead literally, this requires rejection even when the client meets the exemption and sends neither code_challenge\nnor code_verifier. A client that uses the exemption receives a code, but the token request for it must be\nrejected. The exemption then has no successful outcome.\n\nRFC 9700 (Sections 2.1.1 and 4.8.2) has a narrower condition: it rejects a token request containing a\ncode_verifier when the authorization request contained no code_challenge. The third bullet of 4.1.3 already covers\nthat case: \"verify that the code_verifier parameter is present if and only if a code_challenge parameter was\npresent in the authorization request\".\n\nSuggested fix: delete the last bullet of 4.1.3, and change the end of the bullet before it from \"method specified\nby the client, and\" to \"method specified by the client.\".\n\nRelated discussions about the PKCE exemption: #170, #194, #214 and #220. As far as we can see, they concern the\nauthorization request side, not this bullet.\n\n---\n\nWe compared the draft section by section with RFC 6749, 6750, 7636, 8252, 9207 and 9700, rechecked this point against draft-17 and the main branch, and checked the issues and pull requests of this repository and the RFC errata.\nFor this issue we also wrote the two rules as a small rule model; it shows both rules apply to the same request. The model encodes our reading of the text, so it illustrates the point and does not prove it.\n\nAI models did the first reading, the cross-checks and the drafting under my direction.\n\nRifat Jumagulov\n",
       "createdAt": "2026-10-31T15:49:08Z",
-      "updatedAt": "2026-10-31T15:49:08Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-11T19:53:07Z",
+      "closedAt": "2026-12-11T19:53:07Z",
       "comments": []
     },
     {
@@ -6320,15 +6328,15 @@
       "id": "I_kwDODkfq5s8AAAABbceN_Q",
       "title": "Make the private-use redirect URI exception explicit in \u00a71.5",
       "url": "https://github.com/oauth-wg/oauth-v2-1/issues/279",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rifmj",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "These comments concern draft-ietf-oauth-v2-1-17.\n\nSection 1.5:\n\n> All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST use the https scheme except for loopback\n> interface redirect URIs, which MAY use the http scheme.\n\nSection 8.4.3 describes private-use URI scheme redirect URIs such as com.example.app:/oauth2redirect/example-provider,\nand Section 2.3.1 tells the authorization server how to check them. Read literally, 1.5 does not allow them. The\n-05 entry of the document history says \"Require TLS on redirect URIs except for localhost/custom URL scheme\", but\nthe current text has only the loopback exception.\n\nRFC 9700, Section 2.6, states the rule as a prohibition instead: \"authorization servers MUST NOT allow redirection\nURIs that use the http scheme except for native clients that use loopback interface redirection\". A private-use\nscheme is allowed under that wording.\n\nSuggested fix, one of:\n\n- \"All OAuth protocol URLs (URLs exposed by the AS, RS, and client) MUST use the https scheme, except for loopback\n  interface redirect URIs and private-use URI scheme redirect URIs of native apps (Section 8.4.3). Loopback\n  interface redirect URIs MAY use the http scheme (Section 8.4.2).\"\n- or state the redirect URI part as in RFC 9700, Section 2.6.\n\n---\n\nWe compared the draft section by section with RFC 6749, 6750, 7636, 8252, 9207 and 9700, rechecked this point against draft-17 and the main branch, and checked the issues and pull requests of this repository and the RFC errata.\n\nAI models did the first reading, the cross-checks and the drafting under my direction.\n\nRifat Jumagulov\n",
       "createdAt": "2026-10-31T15:49:10Z",
-      "updatedAt": "2026-12-02T11:25:33Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-11T19:53:37Z",
+      "closedAt": "2026-12-11T19:53:37Z",
       "comments": []
     },
     {
@@ -6336,15 +6344,15 @@
       "id": "I_kwDODkfq5s8AAAABbceOqw",
       "title": "Is SHOULD in \u00a73.2.3 intended? RFC 9700 \u00a74.14.2 uses MUST",
       "url": "https://github.com/oauth-wg/oauth-v2-1/issues/280",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rifmj",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "These comments concern draft-ietf-oauth-v2-1-17.\n\nRFC 9700, Section 4.14.2: \"Authorization servers MUST determine, based on a risk assessment, whether to issue\nrefresh tokens to a certain client.\" Section 3.2.3 of the draft: \"Authorization servers SHOULD determine, based on\na risk assessment and their own policies, whether to issue refresh tokens to a certain client.\"\n\nIs the lower level intended? If not, 3.2.3 could use MUST. If it is, a short note would help readers who implement\nboth documents. The -05 entry of the document history says the refresh token guidance was updated to match the\nsecurity BCP; -17 added examples of policies after this sentence but kept SHOULD.\n\n---\n\nWe compared the draft section by section with RFC 6749, 6750, 7636, 8252, 9207 and 9700, rechecked this point against draft-17 and the main branch, and checked the issues and pull requests of this repository and the RFC errata.\n\nAI models did the first reading, the cross-checks and the drafting under my direction.\n\nRifat Jumagulov\n",
       "createdAt": "2026-10-31T15:49:11Z",
-      "updatedAt": "2026-10-31T16:06:32Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-11T15:53:58Z",
+      "closedAt": "2026-12-11T15:53:58Z",
       "comments": [
         {
           "author": "max-stytch",
@@ -6360,15 +6368,15 @@
       "id": "I_kwDODkfq5s8AAAABbceP2A",
       "title": "Two small editorial points",
       "url": "https://github.com/oauth-wg/oauth-v2-1/issues/281",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "rifmj",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "These comments concern draft-ietf-oauth-v2-1-17.\n\n- Section 6.1.1 says \"[RFC6750] establishes a common registry, the \"OAuth Extensions Error Registry\" (Section 11.4\n  of [RFC6749])\". The registry was established by RFC 6749 (Section 11.4); RFC 6750 registers values in it.\n  Suggested text: \"Section 11.4 of [RFC6749] establishes a common registry, the \"OAuth Extensions Error Registry\",\n  for error values to be shared among OAuth token authentication schemes.\"\n- The token request example in Section 3.2.2 still sends redirect_uri\n  (&redirect_uri=https%3A%2F%2Fclient%2Eexample%2Ecom%2Fcb), while the example in 4.1.3 and Section 10.2 say the\n  parameter is no longer part of this request. PR #244 noted this in April 2026 (merged in May); the line is still in -17. Section\n  10.2 covers OAuth 2.0 clients that still send it, so the line can be removed from this example.\n\n---\n\nWe compared the draft section by section with RFC 6749, 6750, 7636, 8252, 9207 and 9700, rechecked this point against draft-17 and the main branch, and checked the issues and pull requests of this repository and the RFC errata.\n\nAI models did the first reading, the cross-checks and the drafting under my direction.\n\nRifat Jumagulov\n",
       "createdAt": "2026-10-31T15:49:12Z",
-      "updatedAt": "2026-12-02T10:38:03Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-11T15:45:55Z",
+      "closedAt": "2026-12-11T15:45:55Z",
       "comments": []
     },
     {
@@ -6376,15 +6384,31 @@
       "id": "I_kwDODkfq5s8AAAABgdUNNw",
       "title": "Add reference to RFC 10027",
       "url": "https://github.com/oauth-wg/oauth-v2-1/issues/285",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "PieterKas",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "RFC 10027 (BCP 247) covers security risks in cross-device flows, which RFC 9700 doesn\u2019t address. OAuth 2.1 mentions the Device Authorization Grant but never points readers to this guidance. Proposal is to add an informative reference to RFC 10027 in the Consent Phishing section and the Extensions appendix.",
       "createdAt": "2026-11-18T17:43:54Z",
-      "updatedAt": "2026-12-03T10:39:38Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-11T15:49:11Z",
+      "closedAt": "2026-12-11T15:49:11Z",
+      "comments": []
+    },
+    {
+      "number": 290,
+      "id": "I_kwDODkfq5s8AAAABniSL9g",
+      "title": "Move Aaron to first author",
+      "url": "https://github.com/oauth-wg/oauth-v2-1/issues/290",
+      "state": "CLOSED",
+      "author": "dickhardt",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Aaron has done a large share of the work on 2.1 and I'm moving him before me to reflect that",
+      "createdAt": "2026-12-11T15:37:44Z",
+      "updatedAt": "2026-12-11T15:46:45Z",
+      "closedAt": "2026-12-11T15:46:45Z",
       "comments": []
     }
   ],
@@ -12725,24 +12749,26 @@
       "id": "PR_kwDODkfq5s8AAAABL_CAPg",
       "title": "Change refresh token risk assessment requirement to MUST",
       "url": "https://github.com/oauth-wg/oauth-v2-1/pull/282",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "max-stytch",
       "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "Copies SHOULD -> MUST upgrade from BCP introduced in https://github.com/oauthstuff/draft-ietf-oauth-security-topics/commit/8455d7a31f1de6effb9bfadba0fae504fbbbd829\r\n\r\nCloses #280",
       "createdAt": "2026-10-31T16:09:59Z",
-      "updatedAt": "2026-12-05T16:41:28Z",
+      "updatedAt": "2026-12-11T15:53:57Z",
       "baseRepository": "oauth-wg/oauth-v2-1",
       "baseRefName": "main",
       "baseRefOid": "9a96888caa5aaaa1a863ff05ac958e6dbe854f59",
       "headRepository": "max-stytch/oauth-v2-1",
       "headRefName": "patch-2",
       "headRefOid": "a5284244b9bca71422dc4500e2dfea749750c6e9",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-11T15:53:56Z",
+      "mergedAt": "2026-12-11T15:53:56Z",
+      "mergedBy": "aaronpk",
+      "mergeCommit": {
+        "oid": "41afa66b4e37b3a21419e8a2ec1a37f7f411c281"
+      },
       "comments": [],
       "reviews": [
         {
@@ -12797,6 +12823,26 @@
           "createdAt": "2026-12-05T16:41:28Z",
           "updatedAt": "2026-12-05T16:41:28Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDODkfq5s8AAAABd55w5A",
+          "commit": {
+            "abbreviatedOid": "a528424"
+          },
+          "author": "aaronpk",
+          "authorAssociation": "MEMBER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-11T15:53:49Z",
+          "updatedAt": "2026-12-11T15:53:49Z",
+          "comments": [
+            {
+              "originalPosition": 5,
+              "body": "I think it makes sense to keep it matching the security BCP",
+              "createdAt": "2026-12-11T15:53:49Z",
+              "updatedAt": "2026-12-11T15:53:49Z"
+            }
+          ]
         }
       ]
     },
@@ -12853,24 +12899,26 @@
       "id": "PR_kwDODkfq5s8AAAABPyuRcw",
       "title": "Cite RFC 7617 for the Basic authentication scheme",
       "url": "https://github.com/oauth-wg/oauth-v2-1/pull/284",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "shlee1223",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "Hi!\n\nSection 2.4.1 says the Basic scheme is \"defined in Section 11 of HTTP\", but [Section 11 of RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-11) is the general authentication framework. The Basic scheme is defined in [Section 2 of RFC 7617](https://www.rfc-editor.org/rfc/rfc7617#section-2), which the document already cites in the Bearer section. This changes the reference.",
       "createdAt": "2026-11-17T10:06:57Z",
-      "updatedAt": "2026-12-05T16:39:19Z",
+      "updatedAt": "2026-12-11T15:50:46Z",
       "baseRepository": "oauth-wg/oauth-v2-1",
       "baseRefName": "main",
       "baseRefOid": "9a96888caa5aaaa1a863ff05ac958e6dbe854f59",
       "headRepository": "shlee1223/oauth-v2-1",
       "headRefName": "basic-scheme-reference",
       "headRefOid": "39620739a4494e5b688980df0ad8e7956221cf25",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-11T15:50:17Z",
+      "mergedAt": "2026-12-11T15:50:17Z",
+      "mergedBy": "aaronpk",
+      "mergeCommit": {
+        "oid": "ec2aa7b180b8e09a68e23c0439727be05e80230e"
+      },
       "comments": [],
       "reviews": [
         {
@@ -12906,24 +12954,26 @@
       "id": "PR_kwDODkfq5s8AAAABQL4S6Q",
       "title": "Add RFC 10027 references and update security sections",
       "url": "https://github.com/oauth-wg/oauth-v2-1/pull/286",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "PieterKas",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "Added references to RFC 10027 regarding consent phishing and cross-device flows. Updated security considerations for the Device Authorization Grant. Se issue #285",
       "createdAt": "2026-11-18T17:48:38Z",
-      "updatedAt": "2026-12-05T16:38:49Z",
+      "updatedAt": "2026-12-11T15:49:10Z",
       "baseRepository": "oauth-wg/oauth-v2-1",
       "baseRefName": "main",
-      "baseRefOid": "9a96888caa5aaaa1a863ff05ac958e6dbe854f59",
+      "baseRefOid": "8bbec5984e262e7a0a0726b25b9f11215fdb2369",
       "headRepository": "PieterKas/oauth-v2-1",
       "headRefName": "patch-1",
-      "headRefOid": "0bd0a34d69f955da298bbb96b8c91bad9b6ba8ca",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "2a840f5c34993e40143496064ac5e6dbceaf0039",
+      "closedAt": "2026-12-11T15:49:10Z",
+      "mergedAt": "2026-12-11T15:49:10Z",
+      "mergedBy": "aaronpk",
+      "mergeCommit": {
+        "oid": "a110a0d9037a9d5208e2dd1f80684661a5b164a0"
+      },
       "comments": [],
       "reviews": [
         {
@@ -12946,24 +12996,26 @@
       "id": "PR_kwDODkfq5s8AAAABTg2sBA",
       "title": "adds invalid_client as an authorization error code",
       "url": "https://github.com/oauth-wg/oauth-v2-1/pull/287",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "aaronpk",
       "authorAssociation": "MEMBER",
       "assignees": [],
       "labels": [],
       "body": "reiterates that an invalid redirect URI is not appropriate for this error response as well\n\ncloses #266",
       "createdAt": "2026-12-02T10:22:29Z",
-      "updatedAt": "2026-12-04T16:54:20Z",
+      "updatedAt": "2026-12-11T15:46:30Z",
       "baseRepository": "oauth-wg/oauth-v2-1",
       "baseRefName": "main",
       "baseRefOid": "83ff58784be93b7097f36f696820fb6c4d12a5e3",
       "headRepository": "oauth-wg/oauth-v2-1",
       "headRefName": "invalid_client_auth_error",
       "headRefOid": "8372546a2b683ec173d1b2b2620083b868171cfc",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-11T15:46:30Z",
+      "mergedAt": "2026-12-11T15:46:30Z",
+      "mergedBy": "dickhardt",
+      "mergeCommit": {
+        "oid": "c554782606a8ac8c53448913f0389fe1ef0e440c"
+      },
       "comments": [],
       "reviews": [
         {
@@ -13005,6 +13057,19 @@
               "updatedAt": "2026-12-04T16:54:20Z"
             }
           ]
+        },
+        {
+          "id": "PRR_kwDODkfq5s8AAAABd5ysmw",
+          "commit": {
+            "abbreviatedOid": "8372546"
+          },
+          "author": "dickhardt",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T15:46:23Z",
+          "updatedAt": "2026-12-11T15:46:23Z",
+          "comments": []
         }
       ]
     },
@@ -13013,24 +13078,26 @@
       "id": "PR_kwDODkfq5s8AAAABThE-cQ",
       "title": "fix oauth registry reference and token endpoint request example",
       "url": "https://github.com/oauth-wg/oauth-v2-1/pull/288",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "aaronpk",
       "authorAssociation": "MEMBER",
       "assignees": [],
       "labels": [],
       "body": "closes #281",
       "createdAt": "2026-12-02T10:38:01Z",
-      "updatedAt": "2026-12-05T16:28:11Z",
+      "updatedAt": "2026-12-11T15:45:54Z",
       "baseRepository": "oauth-wg/oauth-v2-1",
       "baseRefName": "main",
       "baseRefOid": "83ff58784be93b7097f36f696820fb6c4d12a5e3",
       "headRepository": "oauth-wg/oauth-v2-1",
       "headRefName": "issue-281",
       "headRefOid": "8eac713049b5e13f1df4cefb9acb8804319ed9f3",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-11T15:45:54Z",
+      "mergedAt": "2026-12-11T15:45:54Z",
+      "mergedBy": "dickhardt",
+      "mergeCommit": {
+        "oid": "1e350665da1677873fb82f5ed797db293622a5e1"
+      },
       "comments": [],
       "reviews": [
         {
@@ -13045,6 +13112,19 @@
           "createdAt": "2026-12-05T16:28:10Z",
           "updatedAt": "2026-12-05T16:28:10Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDODkfq5s8AAAABd5yFyA",
+          "commit": {
+            "abbreviatedOid": "8eac713"
+          },
+          "author": "dickhardt",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T15:45:46Z",
+          "updatedAt": "2026-12-11T15:45:46Z",
+          "comments": []
         }
       ]
     },
@@ -13053,24 +13133,26 @@
       "id": "PR_kwDODkfq5s8AAAABThwtfA",
       "title": "add ref to private uri scheme",
       "url": "https://github.com/oauth-wg/oauth-v2-1/pull/289",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "aaronpk",
       "authorAssociation": "MEMBER",
       "assignees": [],
       "labels": [],
       "body": "fixes the 9278/9728 mixup too\r\n\r\ncloses #279",
       "createdAt": "2026-12-02T11:25:31Z",
-      "updatedAt": "2026-12-05T16:34:12Z",
+      "updatedAt": "2026-12-11T19:53:40Z",
       "baseRepository": "oauth-wg/oauth-v2-1",
       "baseRefName": "main",
       "baseRefOid": "3c98321f7ea98ed8a91a3e27d3fe7ba6d3f911a8",
       "headRepository": "oauth-wg/oauth-v2-1",
       "headRefName": "private-uri-scheme",
-      "headRefOid": "35004ae41c3f519541b6b67fdaafeef423ce6133",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "345d98a3e88d56f533cd705d58b4ea6e7f933d8d",
+      "closedAt": "2026-12-11T19:53:36Z",
+      "mergedAt": "2026-12-11T19:53:36Z",
+      "mergedBy": "aaronpk",
+      "mergeCommit": {
+        "oid": "3dadeb6b4aea3041ccaa289230907a4b07b58704"
+      },
       "comments": [
         {
           "author": "tlodderstedt",
@@ -13085,6 +13167,13 @@
           "body": "we could do that instead, this just felt like a smaller change",
           "createdAt": "2026-12-05T16:28:53Z",
           "updatedAt": "2026-12-05T16:28:53Z"
+        },
+        {
+          "author": "dickhardt",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@tlodderstedt -- I took in your changes -- look good now?",
+          "createdAt": "2026-12-11T15:44:57Z",
+          "updatedAt": "2026-12-11T15:44:57Z"
         }
       ],
       "reviews": [
@@ -13125,8 +13214,118 @@
               "updatedAt": "2026-12-05T16:33:33Z"
             }
           ]
+        },
+        {
+          "id": "PRR_kwDODkfq5s8AAAABd5tZIQ",
+          "commit": {
+            "abbreviatedOid": "35004ae"
+          },
+          "author": "dickhardt",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "lgtm",
+          "createdAt": "2026-12-11T15:41:11Z",
+          "updatedAt": "2026-12-11T15:41:11Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDODkfq5s8AAAABd5wljw",
+          "commit": {
+            "abbreviatedOid": "345d98a"
+          },
+          "author": "dickhardt",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T15:44:18Z",
+          "updatedAt": "2026-12-11T15:44:18Z",
+          "comments": []
         }
       ]
+    },
+    {
+      "number": 291,
+      "id": "PR_kwDODkfq5s8AAAABWGX6MQ",
+      "title": "Move Aaron Parecki to first author",
+      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/291",
+      "state": "MERGED",
+      "author": "dickhardt",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Aaron has done much of the work on OAuth 2.1, so move him ahead of Dick Hardt in the document author list.\n\nFixes #290",
+      "createdAt": "2026-12-11T15:40:11Z",
+      "updatedAt": "2026-12-11T15:50:55Z",
+      "baseRepository": "oauth-wg/oauth-v2-1",
+      "baseRefName": "main",
+      "baseRefOid": "3c98321f7ea98ed8a91a3e27d3fe7ba6d3f911a8",
+      "headRepository": "dickhardt/oauth-v2-1",
+      "headRefName": "issue-290",
+      "headRefOid": "944df3790cc8f87adb8c4ddfa3ef925f737eaac3",
+      "closedAt": "2026-12-11T15:46:43Z",
+      "mergedAt": "2026-12-11T15:46:43Z",
+      "mergedBy": "aaronpk",
+      "mergeCommit": {
+        "oid": "8bbec5984e262e7a0a0726b25b9f11215fdb2369"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 292,
+      "id": "PR_kwDODkfq5s8AAAABWKCzlQ",
+      "title": "clarification for PKCE downgrade attack. closes #278",
+      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/292",
+      "state": "MERGED",
+      "author": "aaronpk",
+      "authorAssociation": "MEMBER",
+      "assignees": [],
+      "labels": [],
+      "body": "remove the last bullet, which is redundant. the \"if and only if\" already covers the downgrade attack.",
+      "createdAt": "2026-12-11T19:46:37Z",
+      "updatedAt": "2026-12-11T19:53:49Z",
+      "baseRepository": "oauth-wg/oauth-v2-1",
+      "baseRefName": "main",
+      "baseRefOid": "41afa66b4e37b3a21419e8a2ec1a37f7f411c281",
+      "headRepository": "oauth-wg/oauth-v2-1",
+      "headRefName": "issue-278",
+      "headRefOid": "55eab2c6df2384696cd909e97dd9bec7d8cdb772",
+      "closedAt": "2026-12-11T19:53:06Z",
+      "mergedAt": "2026-12-11T19:53:06Z",
+      "mergedBy": "aaronpk",
+      "mergeCommit": {
+        "oid": "1ca20bce9abca432d5d764dca4198d558149e7d8"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 293,
+      "id": "PR_kwDODkfq5s8AAAABWLr6Vg",
+      "title": "Editorial",
+      "url": "https://github.com/oauth-wg/oauth-v2-1/pull/293",
+      "state": "MERGED",
+      "author": "aaronpk",
+      "authorAssociation": "MEMBER",
+      "assignees": [],
+      "labels": [],
+      "body": "one more editorial pass",
+      "createdAt": "2026-12-11T21:45:42Z",
+      "updatedAt": "2026-12-11T21:46:43Z",
+      "baseRepository": "oauth-wg/oauth-v2-1",
+      "baseRefName": "main",
+      "baseRefOid": "3dadeb6b4aea3041ccaa289230907a4b07b58704",
+      "headRepository": "oauth-wg/oauth-v2-1",
+      "headRefName": "editorial",
+      "headRefOid": "5d13e0ca0de4380e9243a67d9ad756276c56ad29",
+      "closedAt": "2026-12-11T21:46:40Z",
+      "mergedAt": "2026-12-11T21:46:40Z",
+      "mergedBy": "aaronpk",
+      "mergeCommit": {
+        "oid": "bcaaf0fb7763ea46efbeb99671f2e91ae4ba7eb7"
+      },
+      "comments": [],
+      "reviews": []
     }
   ]
 }
