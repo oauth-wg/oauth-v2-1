@@ -733,8 +733,8 @@ the client or the authorization server directs the resource owner's
 user agent to another destination.  While the examples in this
 specification show the use of the 302 (Found) status code, any other
 method available via the user agent to accomplish this redirection,
-with the exception of the 307 (Temporary Redirect) status code, is allowed and is considered to be an
-implementation detail. See {{redirect_307}} for details.
+with the exception of the 307 (Temporary Redirect) and 308 (Permanent Redirect) status codes,
+is allowed and is considered to be an implementation detail. See {{redirect_307}} for details.
 
 
 ## Interoperability
@@ -3038,12 +3038,11 @@ authorization code request before the legitimate client and thereby revoking
 the legitimate client's tokens once it makes the valid request.
 
 
-### 307 (Temporary Redirect) Status Code {#redirect_307}
+### 307 (Temporary Redirect) and 308 (Permanent Redirect) Status Codes {#redirect_307}
 
 An authorization server that redirects a request that potentially contains user
-credentials MUST NOT use the 307 (Temporary Redirect) status code
-({{Section 15.4.8 of HTTP}}) for
-redirection.
+credentials MUST NOT use the 307 (Temporary Redirect) or 308 (Permanent Redirect)
+status codes (Sections 15.4.8 and 15.4.9 of {{HTTP}}) for redirection.
 If an HTTP redirection (and not, for example,
 JavaScript) is used for such a request, the AS SHOULD use the 303
 (See Other) status code.
@@ -3054,24 +3053,24 @@ submitted (using the POST method) back to the authorization
 server.  The AS checks the credentials and, if successful, redirects
 the user agent to the client's redirect URI.
 
-If the 307 status code were used for redirection, the user agent
+If the 307 or 308 status code were used for redirection, the user agent
 would send the user credentials via a POST request to the client.
 
 This discloses the sensitive credentials to the client.  If the
 client is malicious, it can use the credentials to impersonate
 the user at the AS.
 
-The behavior might be unexpected for developers, but is defined in
-{{Section 15.4.8 of HTTP}}.  This status code does not require the user
-agent to rewrite the POST request to a GET request and thereby drop
-the form data in the POST request content.
+The behavior might be unexpected for developers, but these status codes
+indicate method-preserving redirects ({{Section 15.4 of HTTP}}), so a user
+agent that follows one repeats the POST request, including the form data
+in its content.
 
 In HTTP {{HTTP}}, only the 303 status code
 unambiguously enforces rewriting the HTTP POST request to an HTTP GET
 request.  For all other status codes, including the popular 302 (Found), user
 agents can opt not to rewrite POST to GET requests and therefore
 reveal the user credentials to the client.  (In practice, however,
-most user agents will only show this behavior for 307 redirects.)
+most user agents will only show this behavior for 307 and 308 redirects.)
 
 
 ## Ensuring Endpoint Authenticity
