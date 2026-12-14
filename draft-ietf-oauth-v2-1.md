@@ -2419,8 +2419,12 @@ field uses the framework defined in {{Section 11 of HTTP}}.
 All challenges for this token type MUST use the auth-scheme
 value `Bearer`.  This scheme MAY be followed by one or more
 auth-param values.  The auth-param attributes used or defined by this
-specification for this token type are as follows.  Other auth-param
-attributes MAY be used as well.
+specification for this token type are as follows.
+
+Other specifications can define additional auth-param attributes for use
+with this scheme; for example, {{RFC9470}} defines `acr_values` and `max_age`,
+and {{RFC9728}} defines `resource_metadata`.  The client MUST ignore
+unrecognized auth-param attributes.
 
 "realm":
 : A `realm` attribute MAY be included to indicate the scope of
