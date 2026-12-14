@@ -2699,10 +2699,9 @@ statements that include sensitive information.
 If the client should be prevented from observing the contents of the access token,
 content encryption MUST be applied.
 
-Since cookies are by default transmitted in cleartext, any
-information contained in them is at risk of disclosure:
-Bearer tokens MUST NOT be stored in cookies that can be sent in the
-clear.
+Cookies are by default transmitted in cleartext, so any
+information contained in them is at risk of disclosure.
+See {{bearer-token-cookies}} for requirements on storing bearer tokens in cookies.
 See Sections 7 and 8 of {{COOKIES}} for security
 considerations about cookies.
 
@@ -2773,13 +2772,13 @@ Clients MUST always use TLS
 bearer tokens.  Failing to do so exposes the token to numerous
 attacks that could give attackers unintended access.
 
-#### Don't Store Bearer Tokens in HTTP Cookies
+#### Protect Bearer Tokens Stored in HTTP Cookies {#bearer-token-cookies}
 
-Implementations MUST NOT store
-bearer tokens within cookies that can be sent in the clear (which
-is the default transmission mode for cookies).  Implementations
-that do store bearer tokens in cookies MUST take precautions
-against cross-site request forgery.
+Implementations MUST NOT store bearer tokens in cookies that can be sent
+in the clear, which is the default transmission mode for cookies.
+Implementations that store bearer tokens in cookies MUST set the
+`Secure` attribute ({{Section 4.1.2.5 of COOKIES}}) and MUST take
+precautions against cross-site request forgery.
 
 #### Issue Short-Lived Bearer Tokens
 
