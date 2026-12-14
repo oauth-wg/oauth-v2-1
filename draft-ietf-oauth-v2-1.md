@@ -116,6 +116,14 @@ informative:
 
   W3C.service-workers:
 
+  W3C.webappsec-referrer-policy:
+    title: "Referrer Policy"
+    target: https://www.w3.org/TR/referrer-policy/
+    author:
+      - ins: J. Eisinger
+      - ins: E. Stark
+    date: January 26, 2017
+
   OpenID.Connect:
     title: OpenID Connect Core 1.0 incorporating errata set 2
     target: https://openid.net/specs/openid-connect-core-1_0.html
@@ -1052,7 +1060,9 @@ any script included in the HTML document will execute with full
 access to the redirect URI and the artifacts (e.g., authorization code)
 it contains. Additionally, the request URL containing the authorization code
 may be sent in the Referer header field ({{Section 10.1.3 of HTTP}}) to any embedded images, stylesheets,
-and other elements loaded in the page.
+and other elements loaded in the page. The client SHOULD prevent this by including a
+`Referrer-Policy` response header field {{W3C.webappsec-referrer-policy}} with the value
+`no-referrer` in the redirect URI endpoint response.
 
 The client SHOULD NOT include any third-party scripts (e.g., third-party
 analytics, social plug-ins, ad networks) in the redirect URI
@@ -1267,6 +1277,11 @@ omitted from the request.
 An authorization server that redirects a request potentially containing
 user credentials MUST avoid forwarding these user credentials accidentally
 (see {{redirect_307}} for details).
+
+Pages served by the authorization endpoint SHOULD NOT include third-party
+resources or links to external sites, and SHOULD use an appropriate Referrer
+Policy {{W3C.webappsec-referrer-policy}}, to avoid disclosing the authorization
+request URL in the Referer header field. See {{Section 4.2 of RFC9700}}.
 
 Cross-Origin Resource Sharing {{WHATWG.CORS}} MUST NOT be
 supported at the authorization endpoint, as the client does not access this
