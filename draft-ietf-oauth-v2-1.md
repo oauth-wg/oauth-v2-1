@@ -175,6 +175,13 @@ informative:
     target: https://www.w3.org/TR/CSP2
     date: December 15, 2016
 
+  WHATWG.HTML:
+    title: "HTML Living Standard"
+    target: https://html.spec.whatwg.org/
+    author:
+      - ins: WHATWG
+    date: 2026
+
 --- abstract
 
 The OAuth 2.1 authorization framework enables an
@@ -3225,7 +3232,7 @@ and potentially access the user's resources.
 
 Authorization servers MUST prevent clickjacking attacks. Multiple
 countermeasures are described in {{RFC6819}}, including the use of the
-X-Frame-Options response header field {{RFC7034}} and frame-busting
+X-Frame-Options response header field {{WHATWG.HTML}} and frame-busting
 JavaScript. In addition to those, authorization servers SHOULD also
 use Content Security Policy (CSP) level 2 {{CSP-2}} or greater.
 
@@ -3253,10 +3260,15 @@ HTTP/1.1 200 OK
 Content-Type: text/html
 Content-Security-Policy: frame-ancestors https://ext.example.org:8000
 Content-Security-Policy: script-src 'self'
-X-Frame-Options: ALLOW-FROM https://ext.example.org:8000
 
 [ content ]
 ~~~
+
+The X-Frame-Options response header field only supports the values `DENY` and
+`SAMEORIGIN` ({{WHATWG.HTML}}). It cannot be used to allow framing by a specific
+origin, and it is ignored by user agents that support `frame-ancestors` when both
+are present. The `ALLOW-FROM` value defined in {{RFC7034}} is obsolete and
+MUST NOT be relied upon.
 
 Because some user agents do not support {{CSP-2}}, this technique
 SHOULD be combined with others, including those described in
