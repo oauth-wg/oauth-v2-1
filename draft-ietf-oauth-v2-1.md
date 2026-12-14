@@ -2313,11 +2313,10 @@ As with Basic, the credentials use the `token68` syntax
 ({{Section 11.2 of HTTP}}) rather than the auth-param syntax, in order
 to reflect existing deployments; this syntax is compatible with the
 general authentication framework in {{Section 11 of HTTP}}.
-The syntax for Bearer credentials is as follows:
+The syntax for Bearer credentials is as follows, using the `token68` rule from
+{{Section 11.2 of HTTP}}:
 
-    token68    = 1*( ALPHA / DIGIT /
-                     "-" / "." / "_" / "~" / "+" / "/" ) *"="
-    credentials = "bearer" 1*SP token68
+    bearer-credentials = "Bearer" 1*SP token68
 
 Clients SHOULD make authenticated requests with a bearer token using
 the Authorization request header field with the `Bearer` HTTP
@@ -4116,15 +4115,14 @@ code points {{W3C.REC-xml-20081126}}; these characters are typically
 encoded in UTF-8.  Elements are presented in the order first defined.
 
 Some of the definitions that follow use the "URI-reference"
-definition from {{RFC3986}}.
+definition from {{RFC3986}} and the "token68" definition from
+{{Section 11.2 of HTTP}}.
 
 Some of the definitions that follow use these common definitions:
 
     VSCHAR     = %x20-7E
     NQCHAR     = %x21 / %x23-5B / %x5D-7E
     NQSCHAR    = %x20-21 / %x23-5B / %x5D-7E
-    token68    = 1*( ALPHA / DIGIT /
-                     "-" / "." / "_" / "~" / "+" / "/" ) *"="
 
 
 ## "client_id" Syntax
