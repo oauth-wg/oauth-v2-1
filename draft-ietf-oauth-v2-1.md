@@ -1295,6 +1295,10 @@ and MAY include a query string component ({{query-string-serialization}}).
 
 The client MUST use the HTTP POST method when making requests to the token endpoint.
 
+The client MUST NOT automatically follow HTTP redirects in response to a token
+request, as doing so could disclose the authorization code, refresh token, or
+client credentials to another party.
+
 The authorization server MUST ignore unrecognized request parameters sent to the token endpoint.
 
 Parameters sent without a value MUST be treated as if they were
@@ -2291,6 +2295,10 @@ and MUST NOT use more than one method to transmit the token in each request.
 
 In particular, clients MUST NOT send the access token in a URI query parameter,
 and resource servers MUST ignore access tokens in a URI query parameter.
+
+When following an HTTP redirect from a resource server, the client MUST NOT send
+the access token to a different origin unless the client is configured to use the
+access token with that origin.
 
 
 ### Authorization Request Header Field
