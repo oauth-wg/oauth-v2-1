@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-20T00:11:17.359182+00:00",
+  "timestamp": "2026-12-22T00:11:16.385803+00:00",
   "repo": "oauth-wg/oauth-v2-1",
   "labels": [
     {
@@ -6446,9 +6446,17 @@
       "labels": [],
       "body": "> Section 7.5.4 covers redirects from the authorization endpoint only. Neither Section 3.2 nor Section 5 says whether clients follow a 3xx response from the token endpoint or a resource server. A client that follows a 307 or 308 in response to a token request can re-send the request content, which carries the authorization code and any client credentials, to the new target. Should clients follow redirects from these endpoints, and if so, under what constraints?\n\n---\n\nFrom Mark Nottingham's HTTP review of draft-ietf-oauth-v2-1 (Ready with Issues), listed under \"Comments\".",
       "createdAt": "2026-12-14T11:39:29Z",
-      "updatedAt": "2026-12-14T12:03:15Z",
+      "updatedAt": "2026-12-21T20:25:49Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "jstelzer",
+          "authorAssociation": "NONE",
+          "body": "I'm the developer of [Neverlight Mail](https://github.com/jstelzer/neverlight-mail?utm_source=chatgpt.com), an open-source, cross-platform JMAP client.\n\nDuring implementation and interoperability testing of OAuth support, I independently reached the same conclusion. Following a discussion with Neil Jenkins, I was preparing to raise this question with the working group when I discovered this issue.\n\n**I support the proposed&#x20;**`MUST NOT`**&#x20;requirement for automatic redirects at the token endpoint.**\n\nNeverlight Mail explicitly prohibits this behavior. My rationale is that the endpoint established through trusted configuration or authorization server metadata defines a trust boundary. Automatically following a redirect introduces an additional trust decision that has not been explicitly authorized by the client.\n\nSuccessful TLS authentication of a redirect destination does not independently establish that the destination is authorized to receive OAuth credentials.\n\n### **Existing implementation precedent**\n\nSeveral independent implementations have adopted similar defensive policies:\n\n- [Symfony](https://symfony.com/doc/current/security/oidc_login.html?utm_source=chatgpt.com#configuring-the-http-client) explicitly disables redirects for credential-bearing OIDC back-channel requests, regardless of the underlying HTTP client configuration.\n- [Better Auth](https://github.com/better-auth/better-auth/blob/main/docs/content/docs/guides/1-7-upgrade-guide.mdx?utm_source=chatgpt.com) rejects redirects across several server-side OAuth operations, including token exchange, refresh, client credentials, and introspection.\n- [TeslaMate](https://github.com/teslamate-org/teslamate/pull/5781?utm_source=chatgpt.com) disabled redirects during token refresh to prevent disclosure of refresh and fleet tokens to unintended destinations.\n- The Rust [oauth2 library](https://docs.rs/oauth2/latest/oauth2/?utm_source=chatgpt.com#security-warning) explicitly recommends disabling HTTP redirects to mitigate SSRF vulnerabilities.\n\nThese examples suggest that prohibiting automatic redirects would codify an existing defensive implementation practice rather than introduce an entirely new approach.\n\n### **Interoperability considerations**\n\nInfrastructure migration, regional routing, and endpoint normalization are conceivable reasons for issuing redirects. However, these requirements would appear to be addressable through updated authorization server metadata, explicit client reconfiguration, or server-side routing.\n\nI would be interested in learning whether legitimate deployments currently depend on automatic redirects at the token endpoint, and whether equivalent guidance should extend to other credential-bearing back-channel endpoints, such as revocation and introspection.\n\nFrom an implementer's perspective, the proposed requirement makes the protocol simpler to reason about and reduces the number of implicit trust decisions delegated to HTTP client libraries.\n\nThanks for addressing this.\n\nJason Stelzer\\\nNeverlight Mail\n\n",
+          "createdAt": "2026-12-21T20:25:49Z",
+          "updatedAt": "2026-12-21T20:25:49Z"
+        }
+      ]
     },
     {
       "number": 296,
