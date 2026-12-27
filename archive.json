@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-22T00:11:16.385803+00:00",
+  "timestamp": "2026-12-27T00:12:05.778221+00:00",
   "repo": "oauth-wg/oauth-v2-1",
   "labels": [
     {
@@ -6567,6 +6567,22 @@
       "body": "ActivityPub is an open standard API for social networking applications. See https://w3.org/TR/activitypub\n\nIn developing an OAuth 2 profile for ActivityPub, we have come to a problem with scope identifiers. Ideally, an authorization server could support scope identifiers for ActivityPub-related scopes, as well as other scopes. For example, supporting both ActivityPub and OpenID Connect, or a custom API. We want to prevent a name conflict, so ideally we'd use namespaced scope identifiers.\n\nWe're settling on using URIs as scope identifiers, but they're unwieldy. `https://w3id.org/ap/updateprofile` is the scope for updating a social network user's profile.\n\nIt would be great to use a short prefix instead, like `ap:updateprofile`. This could be a [CURIE](https://www.w3.org/TR/2010/NOTE-curie-20101216/) that resolves to the above URL, or just a well-known prefix.\n\nCould there be a scope identifier registry or scope identifier prefix registry to prevent unintentional scope name conflicts?",
       "createdAt": "2026-12-18T19:24:15Z",
       "updatedAt": "2026-12-18T19:24:15Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 310,
+      "id": "I_kwDODkfq5s8AAAABsioFmQ",
+      "title": "PKCE after removing `plain`: S256 is no longer mandatory to implement, plus three related gaps",
+      "url": "https://github.com/oauth-wg/oauth-v2-1/issues/310",
+      "state": "OPEN",
+      "author": "Saivineeth147",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "These comments concern the current editor's copy (draft-ietf-oauth-v2-1, -18 in progress).\n\n1. S256 is no longer mandatory to implement on the server\n\nUp to -15, Section 4.1.1 (Authorization Request) said: \"S256 is Mandatory To Implement (MTI) on the server.\" That sentence was removed together with the `plain` text when `plain` was dropped (#236, #248), and nothing replaced it. The draft now says that authorization servers MUST support the `code_challenge` and `code_verifier` parameters, and that `code_challenge_method` is \"either `S256` or a value defined by a future extension\", but no sentence requires a server to support S256.\n\nSo a server that supports only a future method (for example S512 from draft-skokan-oauth-additional-hashes) would conform, and a client has no method it can always rely on. The Cross-Site Request Forgery section also still describes the case where \"an authorization server does not support the requested method\".\n\nSuggested text in 4.1.1: \"Authorization servers MUST support the `code_challenge` and `code_verifier` parameters, and MUST support the `S256` code challenge method.\"\n\n2. `code_challenge_method` is REQUIRED even when `code_challenge` is not\n\n`code_challenge` is \"REQUIRED unless the specific requirements of Section 7.5.1 (Authorization Code Injection) are met\", but `code_challenge_method` is unconditionally \"REQUIRED\". Read literally, a client using the exemption still has to send a method with no challenge. This came in when the parameter changed from OPTIONAL to REQUIRED in the `plain` removal.\n\nSuggested text: \"REQUIRED if `code_challenge` is sent.\"\n\n3. The `plain` default from RFC 7636 is still in force\n\nOAuth 2.1 obsoletes RFC 6749 and 6750, but not RFC 7636, and Section 4.3 of RFC 7636 still says a missing `code_challenge_method` \"defaults to plain\". Libraries that implement RFC 7636 do exactly that. The draft says `plain` is \"explicitly prohibited\", but it has no rule for the server on this point.\n\nSuggested text: \"An authorization server MUST NOT treat a missing or unrecognized `code_challenge_method` value as `plain`. The default value of `plain` defined in Section 4.3 of RFC 7636 does not apply in this specification.\"\n\n4. Omitting `code_challenge_methods_supported` means \"no PKCE\" in RFC 8414\n\nThe Cross-Site Request Forgery section says the AS MUST provide a way to detect its supported methods, \"either via AS metadata according to RFC 8414 or via a deployment-specific way\". But RFC 8414 defines the absence of `code_challenge_methods_supported` as \"the authorization server does not support PKCE\". So an OAuth 2.1 server that publishes metadata without the parameter is telling clients it has no PKCE, even though 2.1 requires PKCE. This already caused a real interoperability failure this year: a widely used MCP client refused a server that does support S256, because its metadata left the parameter out.\n\nSuggested text: \"An authorization server that publishes AS metadata (RFC 8414) MUST include the `code_challenge_methods_supported` parameter, since RFC 8414 defines its absence to mean that the authorization server does not support PKCE.\"\n\nI'm happy to send a PR with these changes.\n\nSai Vineeth Arumalla",
+      "createdAt": "2026-12-26T04:28:52Z",
+      "updatedAt": "2026-12-26T04:28:52Z",
       "closedAt": null,
       "comments": []
     }
