@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-27T00:12:05.778221+00:00",
+  "timestamp": "2026-12-31T00:10:55.149970+00:00",
   "repo": "oauth-wg/oauth-v2-1",
   "labels": [
     {
@@ -6583,6 +6583,22 @@
       "body": "These comments concern the current editor's copy (draft-ietf-oauth-v2-1, -18 in progress).\n\n1. S256 is no longer mandatory to implement on the server\n\nUp to -15, Section 4.1.1 (Authorization Request) said: \"S256 is Mandatory To Implement (MTI) on the server.\" That sentence was removed together with the `plain` text when `plain` was dropped (#236, #248), and nothing replaced it. The draft now says that authorization servers MUST support the `code_challenge` and `code_verifier` parameters, and that `code_challenge_method` is \"either `S256` or a value defined by a future extension\", but no sentence requires a server to support S256.\n\nSo a server that supports only a future method (for example S512 from draft-skokan-oauth-additional-hashes) would conform, and a client has no method it can always rely on. The Cross-Site Request Forgery section also still describes the case where \"an authorization server does not support the requested method\".\n\nSuggested text in 4.1.1: \"Authorization servers MUST support the `code_challenge` and `code_verifier` parameters, and MUST support the `S256` code challenge method.\"\n\n2. `code_challenge_method` is REQUIRED even when `code_challenge` is not\n\n`code_challenge` is \"REQUIRED unless the specific requirements of Section 7.5.1 (Authorization Code Injection) are met\", but `code_challenge_method` is unconditionally \"REQUIRED\". Read literally, a client using the exemption still has to send a method with no challenge. This came in when the parameter changed from OPTIONAL to REQUIRED in the `plain` removal.\n\nSuggested text: \"REQUIRED if `code_challenge` is sent.\"\n\n3. The `plain` default from RFC 7636 is still in force\n\nOAuth 2.1 obsoletes RFC 6749 and 6750, but not RFC 7636, and Section 4.3 of RFC 7636 still says a missing `code_challenge_method` \"defaults to plain\". Libraries that implement RFC 7636 do exactly that. The draft says `plain` is \"explicitly prohibited\", but it has no rule for the server on this point.\n\nSuggested text: \"An authorization server MUST NOT treat a missing or unrecognized `code_challenge_method` value as `plain`. The default value of `plain` defined in Section 4.3 of RFC 7636 does not apply in this specification.\"\n\n4. Omitting `code_challenge_methods_supported` means \"no PKCE\" in RFC 8414\n\nThe Cross-Site Request Forgery section says the AS MUST provide a way to detect its supported methods, \"either via AS metadata according to RFC 8414 or via a deployment-specific way\". But RFC 8414 defines the absence of `code_challenge_methods_supported` as \"the authorization server does not support PKCE\". So an OAuth 2.1 server that publishes metadata without the parameter is telling clients it has no PKCE, even though 2.1 requires PKCE. This already caused a real interoperability failure this year: a widely used MCP client refused a server that does support S256, because its metadata left the parameter out.\n\nSuggested text: \"An authorization server that publishes AS metadata (RFC 8414) MUST include the `code_challenge_methods_supported` parameter, since RFC 8414 defines its absence to mean that the authorization server does not support PKCE.\"\n\nI'm happy to send a PR with these changes.\n\nSai Vineeth Arumalla",
       "createdAt": "2026-12-26T04:28:52Z",
       "updatedAt": "2026-12-26T04:28:52Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 311,
+      "id": "I_kwDODkfq5s8AAAABtgLzFA",
+      "title": "Refresh token rotation: an honest client that refreshes twice at once loses its grant",
+      "url": "https://github.com/oauth-wg/oauth-v2-1/issues/311",
+      "state": "OPEN",
+      "author": "frostyhand",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "I'd like the refresh token section to warn clients about refreshing in parallel.\n\nWith rotation, the draft says that if a refresh token is used twice, the authorization server revokes the active refresh token and the grant. That stops an attacker, but an honest client can trigger it too. Two browser tabs, two workers or two parallel tool calls in an agent see the same expired access token, and both refresh.\n\nI tested this on two server libraries with their default settings, `oidc-provider` 9.16.4 and Ory Fosite 0.49.0, using a public client without DPoP and in-memory storage. I sent two refresh requests with the same token, 5 and 20 ms apart, 100 times each. In both libraries, every time, one request succeeded and the other got `invalid_grant`. The new refresh token from the successful request was then refused as well, so the user had to sign in again.\n\nWith no gap at all, `oidc-provider` did the same every time. Fosite's in-memory store often let both requests through, so the outcome there depends on timing.\n\nThe note added in #261 covers a lost response. This case is different because nothing fails on the network, and the client can prevent it.\n\nPossible text after that note:\n\n> A client SHOULD NOT send more than one refresh request at a time with the same refresh token. When refresh token rotation is used, the authorization server cannot tell a second request from replay by an attacker, so the client can lose its grant. Clients that run in several processes, threads or browser tabs need to coordinate so that only one of them refreshes and the others use the result.\n\nThis adds no new behaviour for the authorization server. I can open a PR if it's useful, and share the test scripts.\n\nTejaswi Naidu\n",
+      "createdAt": "2026-12-29T02:52:40Z",
+      "updatedAt": "2026-12-29T02:52:40Z",
       "closedAt": null,
       "comments": []
     }
